@@ -341,7 +341,7 @@ const BOSSES=[
 const TRIO=[];
 TRIO.forEach(T=>T.ids.forEach(i=>{const b=BOSSES[i];MT[b.k+'x']=Object.assign({},b,{boss:1,z:T.z,grp:T.grp,sz:2,draw:'hum',hp:T.hp,atk:T.atk,def:T.def,exp:T.exp,sc:b.sc*1.05,title:'각성 · '+b.title});}));
 let BOSSATK=[3.0,3.0,2.8,2.6,2.3,2.0];
-BOSSES.forEach((b,i)=>{MT[b.k]=Object.assign({},b,{boss:1,z:i,sz:2,draw:'hum',sc:b.sc*1.5,atk:Math.round(b.atk*BOSSATK[i])});if(i<6)MT[b.k+'f']=Object.assign({},b,{boss:1,final:1,z:9,sz:2,draw:'hum',hp:60000,atk:40,def:32,exp:0,z:6,spd:b.spd*1.15,cd:b.cd*0.85,sc:b.sc*1.5,title:'누산리 패밀리 · '+b.title});});
+BOSSES.forEach((b,i)=>{MT[b.k]=Object.assign({},b,{boss:1,z:i,sz:2,draw:'hum',sc:b.sc*1.5,atk:Math.round(b.atk*BOSSATK[i])});if(i<6)MT[b.k+'f']=Object.assign({},b,{boss:1,final:1,z:9,sz:2,draw:'hum',hp:60000,atk:40,def:32,exp:0,z:6,spd:b.spd*1.15,cd:b.cd*0.85,sc:b.sc*0.75,title:'누산리 패밀리 · '+b.title});});
 const WEAP=[{n:'낡은 목검',a:3,c:'#8a6a44'},{n:'녹슨 장검',a:8,c:'#a09484'},{n:'강철 대검',a:16,c:'#cfd6de'},{n:'흑철 참마도',a:28,c:'#6a7284'},{n:'용아검',a:44,c:'#f0c060',glow:'gold'},{n:'심연의 검',a:65,c:'#b880ff',glow:'purple'}];
 const ARM=[{n:'천 옷',d:1,c:'#6b5a45'},{n:'가죽 갑옷',d:4,c:'#7a5230'},{n:'사슬 갑옷',d:8,c:'#8d949c'},{n:'판금 갑옷',d:14,c:'#b8c0c8'},{n:'용린 갑옷',d:22,c:'#3f7a62'}];
 const SKDB=[
