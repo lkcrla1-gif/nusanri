@@ -1250,7 +1250,9 @@ function update(dt){
   G.saveT-=dt;if(G.saveT<=0){G.saveT=30;writeSave();}
   G.expT-=dt;if(G.expT<=0){G.expT=0.3;updateExplore(false);}
   {const fam=monsters.filter(o=>o.s.final&&o.active&&!o.dying);
-   if(fam.length&&!P.dead){if(G.comboT==null)G.comboT=30;G.comboT-=dt;
+   const allF=monsters.filter(o=>o.s.final&&!o.dying);G.famHp=fam.length?allF.reduce((a,o)=>a+o.hp,0)/(6*fam[0].maxhp):1;
+   if(fam.length&&!P.dead&&G.famHp>0.6){G.comboT=null;G.comboWarn=0;G.comboCast=0;}
+   else if(fam.length&&!P.dead){if(G.comboT==null){G.comboT=30;showAnnounce('누산리 패밀리 분노!','체력이 40% 깎이자 콜라보레이션 콤보를 쓰기 시작한다');sfx('boss');shake=16;}G.comboT-=dt;
     if(G.comboT<=10&&!G.comboWarn){G.comboWarn=1;showAnnounce('콜라보레이션 콤보 준비','10초 뒤 누산리 패밀리 합동 공격!');sfx('boss');}
     if(G.comboT<=3&&!G.comboCast){G.comboCast=1;showAnnounce('누산리 패밀리 콜라보레이션!',fam.map(f=>f.s.n).join(' · '));sfx('boss');shake=20;
       const r=ROOMS[24];tele(r[0]+0.5,r[1]+0.5,13,3,0,'#ff1030');
@@ -1987,6 +1989,7 @@ function drawHUD(t){
     let tx;if(G.stage<NSTAGE){const T=TRIO.find(q=>q.z===G.stage);const bn=T?T.ids.map(i=>BOSSES[i].n).join('·'):BOSSES[G.stage].n;tx=`스테이지 ${G.stage+1} ${ZONES[G.stage].name} · 다음 보스 ${bn}${G.bossSpawned[G.stage]?' (출현!)':' · '+Math.round(prog*100)+'%'}`;}else tx='스테이지 7 · 누산리 콜로세움 · 패밀리 6명';
     ctx.textAlign='left';ctx.font=`700 ${10.5*u}px 'Noto Sans KR',sans-serif`;ctx.fillStyle='#e8d8b0';ctx.fillText(tx,bx,cy+r+14*u,bw);}
   // 보스 바
+  if(G.stage===FINAL&&G.comboT==null&&!P.dead&&monsters.some(o=>o.s.final&&o.active&&!o.dying)){ctx.save();ctx.textAlign='center';ctx.font=`800 ${12*u}px 'Noto Sans KR',sans-serif`;ctx.lineWidth=4*u;ctx.strokeStyle='rgba(0,0,0,0.8)';const left=3-(G.frev||0),lost=Math.max(0,Math.round((1-(G.famHp??1))*100));const s1='패밀리 체력 '+lost+'% 깎음 · 40%부터 콜라보 콤보';const s2='부활 '+'♥'.repeat(left)+'♡'.repeat(3-left)+'  '+left+'/3';ctx.strokeText(s1,W/2,H*0.30);ctx.fillStyle='#ffb08a';ctx.fillText(s1,W/2,H*0.30);ctx.strokeText(s2,W/2,H*0.30+18*u);ctx.fillStyle='#ff8a8a';ctx.fillText(s2,W/2,H*0.30+18*u);ctx.restore();}
   if(G.stage===FINAL&&G.comboT!=null&&!P.dead){const ct=Math.max(0,Math.ceil(G.comboT)),hot=G.comboT<=10;const tx=W/2,ty=H*0.30;ctx.save();ctx.textAlign='center';
     ctx.font=`900 ${(hot?22:16)*u}px 'Noto Sans KR',sans-serif`;ctx.lineWidth=4*u;ctx.strokeStyle='rgba(0,0,0,0.8)';const s1='합동 콤보까지 '+ct+'초';ctx.strokeText(s1,tx,ty);ctx.fillStyle=hot?(((t*6)|0)%2?'#ff4a3a':'#ffd0a0'):'#ffb08a';ctx.fillText(s1,tx,ty);
     const left=3-(G.frev||0);ctx.font=`800 ${12*u}px 'Noto Sans KR',sans-serif`;const s2='부활 '+'♥'.repeat(left)+'♡'.repeat(3-left)+'  '+left+'/3';ctx.strokeText(s2,tx,ty+18*u);ctx.fillStyle='#ff8a8a';ctx.fillText(s2,tx,ty+18*u);ctx.restore();}
