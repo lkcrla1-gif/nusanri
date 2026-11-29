@@ -136,7 +136,7 @@ button.b:disabled{opacity:.6;cursor:wait}
     <div class="eqtop"><div class="eqgrid" id="eqGrid"></div>
     <div class="stats2" id="invStats"></div></div>
     <div class="potrow"><button class="pot" id="usHp"></button><button class="pot" id="usMp"></button><button class="pot g" id="usG"></button><button class="pot c" id="usC"></button></div>
-    <div class="potrow"><button class="pot alt" id="junk">약한 장비 모두 버리기</button></div>
+    <div class="potrow"><button class="pot alt" id="enhGo" style="background:linear-gradient(#5a4210,#2a1e08);color:#ffe28a">무기 강화</button><button class="pot alt" id="junk">약한 장비 모두 버리기</button></div>
     <div class="tabs" id="invTabs"><button data-t="bag" class="on">가방</button><button data-t="leg">전설 보관함</button></div>
     <div class="grid" id="invGrid"></div>
     <div id="legWrap" hidden><div class="grp" id="legHead"></div>
@@ -292,7 +292,7 @@ genMap();
 // ================= 데이터 =================
 const ZONES=[
  {name:'푸른 초원',quota:70,target:26,pal:{fl:[104,86,64]},tint:'rgba(255,214,160,0.10)'},
- {name:'해골 사막',quota:60,target:28,pal:{fl:[76,76,82]},tint:'rgba(150,180,255,0.10)'},
+ {name:'해골 사막',_t:1,quota:60,target:28,pal:{fl:[76,76,82]},tint:'rgba(255,180,110,0.08)'},
  {name:'붉은 협곡',quota:80,target:30,pal:{fl:[108,62,46]},tint:'rgba(255,120,60,0.12)'},
  {name:'얼어붙은 굴',quota:120,target:30,pal:{fl:[150,170,190]},tint:'rgba(170,220,255,0.12)'},
  {name:'저주받은 성역',quota:125,target:32,pal:{fl:[64,58,76]},tint:'rgba(190,120,255,0.10)'},
@@ -480,7 +480,7 @@ function loadAssets(){
     return Promise.all([...names].map(n=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{imgs[n]=im;done++;setLoad(done/total);res();};im.onerror=()=>rej(new Error(n));im.src='assets/'+n;})))
       .then(()=>{ASSETS={meta,imgs};const t=imgs['tiles.webp'];
         TILEC[0]=tintCanvas(t,null,'brightness(1.12)');TILEC[1]=tintCanvas(t,'#aab6d4','saturate(0.35) brightness(1.15)');
-        TILEC[2]=tintCanvas(t,'#ffa080','saturate(1.3) brightness(1.1)');TILEC[3]=tintCanvas(t,'#c4e2ff','saturate(0.25) brightness(1.3)');TILEC[4]=tintCanvas(t,'#bca6dc','saturate(0.45) brightness(1.1)');TILEC[5]=tintCanvas(t,'#ff8a64','saturate(1.15) brightness(0.9)');TILEC[6]=tintCanvas(t,'#f0d4a0','saturate(0.35) brightness(1.3)');const gt=imgs['gtiles.webp'],st=imgs['stiles.webp'];GTC[0]=tintCanvas(gt,null,'brightness(1.1) saturate(1.15)');GTC[1]=tintCanvas(st,'#e6c08a','saturate(0.4) brightness(1.02)');GTC[3]=tintCanvas(st,'#e4f0ff','brightness(1.08)');GTC[2]=tintCanvas(st,'#8c8278','saturate(0.1) brightness(0.78)');GTC[5]=tintCanvas(st,'#9a7a6c','saturate(0.2) brightness(0.62)');GTC[6]=tintCanvas(st,'#c8ac84','saturate(0.3) brightness(0.92)');TILEC[2]=tintCanvas(t,'#c4b8b0','saturate(0.12) brightness(1.08)');TILEC[5]=tintCanvas(t,'#a89890','saturate(0.2) brightness(0.92)');});
+        TILEC[2]=tintCanvas(t,'#ffa080','saturate(1.3) brightness(1.1)');TILEC[3]=tintCanvas(t,'#c4e2ff','saturate(0.25) brightness(1.3)');TILEC[4]=tintCanvas(t,'#bca6dc','saturate(0.45) brightness(1.1)');TILEC[5]=tintCanvas(t,'#ff8a64','saturate(1.15) brightness(0.9)');TILEC[6]=tintCanvas(t,'#f0d4a0','saturate(0.35) brightness(1.3)');const gt=imgs['gtiles.webp'],st=imgs['stiles.webp'];GTC[0]=tintCanvas(gt,null,'brightness(1.1) saturate(1.15)');GTC[1]=tintCanvas(st,'#d8a86e','saturate(0.6) brightness(0.86) contrast(1.15)');GTC[3]=tintCanvas(st,'#e4f0ff','brightness(1.08)');GTC[2]=tintCanvas(st,'#8c8278','saturate(0.1) brightness(0.78)');GTC[5]=tintCanvas(st,'#9a7a6c','saturate(0.2) brightness(0.62)');GTC[6]=tintCanvas(st,'#c8ac84','saturate(0.3) brightness(0.92)');TILEC[2]=tintCanvas(t,'#c4b8b0','saturate(0.12) brightness(1.08)');TILEC[5]=tintCanvas(t,'#a89890','saturate(0.2) brightness(0.92)');});
   });
 }
 function drawLavaTile(sx,sy,x,y,t){const V=[[sx,sy-HH],[sx+HW,sy],[sx,sy+HH],[sx-HW,sy]];ctx.save();ctx.beginPath();ctx.moveTo(V[0][0],V[0][1]-0.6);ctx.lineTo(V[1][0]+0.8,V[1][1]);ctx.lineTo(V[2][0],V[2][1]+0.6);ctx.lineTo(V[3][0]-0.8,V[3][1]);ctx.closePath();ctx.clip();
@@ -1183,7 +1183,7 @@ function renderInv(){
     eg.appendChild(el);}
   const S=eqSum();
   byId('invStats').innerHTML=`<span>Lv.<b>${P.lv}</b></span><span>공격 <b>${atkV()}</b></span><span>방어 <b>${defV()}</b></span><span>체력 <b>${maxHp()}</b></span><span>마나 <b>${maxMp()}</b></span><span>치명타 <b>${Math.round(critV()*100)}%</b></span><span>공격속도 <b>+${Math.round((atkMul()-1)*100)}%</b></span><span>이동속도 <b>+${Math.round((moveMul()-1)*100)}%</b></span>`;
-  byId('usHp').textContent='빨강 ×'+P.pots.hp;byId('usMp').textContent='파랑 ×'+P.pots.mp;byId('usG').textContent='초록 ×'+P.pots.g;byId('usC').textContent='용기 ×'+P.pots.c;
+  byId('usHp').textContent='빨강 ×'+P.pots.hp;byId('usMp').textContent='파랑 ×'+P.pots.mp;byId('usG').textContent='초록 ×'+P.pots.g;byId('usC').textContent='용기 ×'+P.pots.c;byId('enhGo').textContent='무기 강화 · 주문서 ×'+(P.pots.ws||0);
   const legMode=invTab==='leg';byId('invGrid').hidden=legMode;byId('legWrap').hidden=!legMode;for(const b of byId('invTabs').children)b.classList.toggle('on',b.dataset.t===invTab);
   byId('invTabs').children[1].textContent='전설 보관함 '+Object.keys(P.leg).length+'/30';
   const grid=byId('invGrid');grid.innerHTML='';
@@ -1220,6 +1220,7 @@ byId('junk').addEventListener('click',()=>{const before=P.bag.length;P.bag=P.bag
 
 // ================= 캐릭터/스킬/도감 패널 =================
 let panOpen=false,panTab='stat',dexSlot='w';
+byId('enhGo').addEventListener('click',()=>{openPan('enh');renderPan();});
 function openPan(t){if(!P||!G||!running&&!panOpen)return;if(invOpen)toggleInv(false);panOpen=true;panTab=t||panTab;byId('pan').hidden=false;joy=null;attackHeld=false;mouseHold=null;renderPan();}
 function closePan(){panOpen=false;byId('pan').hidden=true;writeSave();}
 byId('panClose').addEventListener('click',closePan);
@@ -1319,6 +1320,12 @@ function update(dt){
   G.time+=dt;
   G.bfsT-=dt;if(G.bfsT<=0){G.bfsT=0.2;bfsFrom(P.x|0,P.y|0);}
   updatePlayer(dt);
+  G.unstuckT=(G.unstuckT||0)-dt;if(G.unstuckT<=0&&!P.dead){G.unstuckT=0.5;
+    const bad=(x,y)=>{const t=tiles[idx(x|0,y|0)];return t===T_WALL||block[idx(x|0,y|0)]>0;};
+    if(bad(P.x,P.y)||!canStand(P.x,P.y,0.2)){let best=null;for(let r=1;r<8&&!best;r++)for(let dy=-r;dy<=r&&!best;dy++)for(let dx=-r;dx<=r;dx++){const x=(P.x|0)+dx,y=(P.y|0)+dy;if(x<1||y<1||x>=MW-1||y>=MH-1)continue;if(tiles[idx(x,y)]===T_FLOOR&&!block[idx(x,y)]&&canStand(x+0.5,y+0.5,0.28)){best=[x+0.5,y+0.5];break;}}
+      if(best){P.x=best[0];P.y=best[1];P.path=null;P.moveTarget=null;bfsFrom(P.x|0,P.y|0);}}
+    // 오토: 같은 자리 오래 머무르면 경로 재설정
+    if(G.auto){const lp=G.lastPos||[P.x,P.y,0];if(Math.hypot(P.x-lp[0],P.y-lp[1])<0.3&&!(P.target&&!P.target.dying&&Math.hypot(P.target.x-P.x,P.target.y-P.y)<C().range+2.5)){lp[2]+=0.5;if(lp[2]>6){P.target=null;P.path=null;P.moveTarget=null;lp[2]=0;bfsFrom(P.x|0,P.y|0);}}else{lp[0]=P.x;lp[1]=P.y;lp[2]=0;}G.lastPos=lp;}}
   for(const m of monsters)updateMonster(m,dt);
   monsters=monsters.filter(m=>!(m.dying>1.6));
   updateProjs(dt);updateTeles(dt);updateItems(dt);
@@ -1542,7 +1549,7 @@ function updateItems(dt){
     if(d<0.5&&!P.dead){it.taken=true;sfx('pick');const [sx,sy]=iso(P.x,P.y);
       if(!it.item&&it.kind==='hp'){P.pots.hp=Math.min(99,P.pots.hp+1);ftext(sx,sy-64,'빨간 물약','#ff9a9a',12);}
       else if(!it.item&&it.kind==='mp'){P.pots.mp=Math.min(99,P.pots.mp+1);ftext(sx,sy-64,'파란 물약','#9ac0ff',12);}
-      else if(!it.item&&it.kind==='ws'){P.pots.ws=(P.pots.ws||0)+1;ftext(sx,sy-64,'무기 강화 주문서','#ffe28a',12);}
+      else if(!it.item&&it.kind==='ws'){P.pots.ws=(P.pots.ws||0)+1;if(P.pots.ws%50===0&&P.eq.w&&(P.eq.w.en||0)<EN_MAX){addLog('강화 주문서 '+P.pots.ws+'장! 가방 → 무기 강화에서 쓰세요.');}ftext(sx,sy-64,'무기 강화 주문서','#ffe28a',12);}
       else if(!it.item&&(it.kind==='g'||it.kind==='c')){P.pots[it.kind]=Math.min(99,P.pots[it.kind]+1);ftext(sx,sy-64,POTN[it.kind],it.kind==='g'?'#8affa0':'#d08aff',12);}
       else if(it.item){const e=it.item;P.bag.push(e);ftext(sx,sy-90,itemName(e),RAR[e.r].c,13);
         const better=isBetterSame(e);
@@ -2121,6 +2128,7 @@ function drawHUD(t){
       ctx.textAlign='center';ctx.font=`700 ${9*u}px 'Noto Sans KR',sans-serif`;ctx.fillStyle='#eadfc8';ctx.fillText(String(i+1),b.x+b.r*0.62,b.y+b.r*0.95);}
     else if(b.id==='chr'||b.id==='dex'){const pts=b.id==='chr'&&P.stp>0;roundBtn(b,['#2a2018','#100c08'],pts?'#7dff8a':'#8a6f3e');
       ctx.textAlign='center';ctx.font=`900 ${10*u}px 'Noto Sans KR',sans-serif`;ctx.fillStyle=pts?'#a0ffb0':'#d9b46a';ctx.fillText(b.id==='chr'?'캐릭':'도감',b.x,b.y+3.5*u);
+      if(b.id==='chr'&&(P.pots.ws||0)>=10&&P.eq.w&&(P.eq.w.en||0)<EN_MAX){ctx.fillStyle='#d9a020';ctx.beginPath();ctx.arc(b.x-b.r*0.7,b.y-b.r*0.7,7*u,0,6.28);ctx.fill();ctx.fillStyle='#1a0f06';ctx.font=`900 ${7*u}px sans-serif`;ctx.fillText('강',b.x-b.r*0.7,b.y-b.r*0.7+2.5*u);}
       if(pts){ctx.fillStyle='#e02a2a';ctx.beginPath();ctx.arc(b.x+b.r*0.7,b.y-b.r*0.7,6*u,0,6.28);ctx.fill();ctx.fillStyle='#fff';ctx.font=`900 ${8*u}px sans-serif`;ctx.fillText('!',b.x+b.r*0.7,b.y-b.r*0.7+3*u);}}
     else if(b.id==='hp'||b.id==='mp'){roundBtn(b,['#2a2420','#100c0a']);drawIcon(b.id,b.x,b.y,b.r);ctx.textAlign='center';ctx.font=`900 ${11*u}px 'Noto Sans KR',sans-serif`;ctx.lineWidth=3;ctx.strokeStyle='#000';const n=String(P.pots[b.id]);ctx.strokeText(n,b.x+b.r*0.6,b.y+b.r*0.9);ctx.fillStyle='#fff';ctx.fillText(n,b.x+b.r*0.6,b.y+b.r*0.9);
       ctx.font=`700 ${8*u}px 'Noto Sans KR',sans-serif`;ctx.fillStyle='#a39578';ctx.fillText(b.id==='hp'?'Q':'E',b.x-b.r*0.75,b.y-b.r*0.6);}
