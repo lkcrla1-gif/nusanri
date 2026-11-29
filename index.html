@@ -471,7 +471,7 @@ for(const k in GLOWC)SPR.glow[k]=makeGlow(GLOWC[k]);
 function glow(x,y,r,col,a){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=clamp(a,0,1);ctx.drawImage(SPR.glow[col],x-r,y-r,r*2,r*2);ctx.restore();}
 
 // ================= Flare 그림 에셋 =================
-let ASSETS=null;const TILEC=[],GTC=[];const OUTDOOR=[1,1,1,1,0,1,1,0,0,0];const ZATL=['gtiles','stiles','stiles','stiles',null,'stiles','stiles'];const ROCKY=[0,0,1,0,0,1,0];
+let ASSETS=null;let SANDC=null;const TILEC=[],GTC=[];const SEA=[1,0,0,0,0,0,0,0,0,0];const OUTDOOR=[1,1,1,1,0,1,1,0,0,0];const ZATL=['gtiles','stiles','stiles','stiles',null,'stiles','stiles'];const ROCKY=[0,0,1,0,0,1,0];
 function tintCanvas(img,mul,filter){const c=mk(img.width,img.height),g=c.getContext('2d');if(filter)g.filter=filter;g.drawImage(img,0,0);g.filter='none';
   if(mul){g.globalCompositeOperation='multiply';g.fillStyle=mul;g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='destination-in';g.drawImage(img,0,0);}return c;}
 function loadAssets(){
@@ -480,9 +480,21 @@ function loadAssets(){
     return Promise.all([...names].map(n=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{imgs[n]=im;done++;setLoad(done/total);res();};im.onerror=()=>rej(new Error(n));im.src='assets/'+n;})))
       .then(()=>{ASSETS={meta,imgs};const t=imgs['tiles.webp'];
         TILEC[0]=tintCanvas(t,null,'brightness(1.12)');TILEC[1]=tintCanvas(t,'#aab6d4','saturate(0.35) brightness(1.15)');
-        TILEC[2]=tintCanvas(t,'#ffa080','saturate(1.3) brightness(1.1)');TILEC[3]=tintCanvas(t,'#c4e2ff','saturate(0.25) brightness(1.3)');TILEC[4]=tintCanvas(t,'#bca6dc','saturate(0.45) brightness(1.1)');TILEC[5]=tintCanvas(t,'#ff8a64','saturate(1.15) brightness(0.9)');TILEC[6]=tintCanvas(t,'#f0d4a0','saturate(0.35) brightness(1.3)');const gt=imgs['gtiles.webp'],st=imgs['stiles.webp'];GTC[0]=tintCanvas(gt,null,'brightness(1.1) saturate(1.15)');GTC[1]=tintCanvas(st,'#d8a86e','saturate(0.6) brightness(0.86) contrast(1.15)');GTC[3]=tintCanvas(st,'#e4f0ff','brightness(1.08)');GTC[2]=tintCanvas(st,'#8c8278','saturate(0.1) brightness(0.78)');GTC[5]=tintCanvas(st,'#9a7a6c','saturate(0.2) brightness(0.62)');GTC[6]=tintCanvas(st,'#c8ac84','saturate(0.3) brightness(0.92)');TILEC[2]=tintCanvas(t,'#c4b8b0','saturate(0.12) brightness(1.08)');TILEC[5]=tintCanvas(t,'#a89890','saturate(0.2) brightness(0.92)');});
+        TILEC[2]=tintCanvas(t,'#ffa080','saturate(1.3) brightness(1.1)');TILEC[3]=tintCanvas(t,'#c4e2ff','saturate(0.25) brightness(1.3)');TILEC[4]=tintCanvas(t,'#bca6dc','saturate(0.45) brightness(1.1)');TILEC[5]=tintCanvas(t,'#ff8a64','saturate(1.15) brightness(0.9)');TILEC[6]=tintCanvas(t,'#f0d4a0','saturate(0.35) brightness(1.3)');const gt=imgs['gtiles.webp'],st=imgs['stiles.webp'];GTC[0]=tintCanvas(gt,null,'brightness(1.1) saturate(1.15)');GTC[1]=tintCanvas(st,'#d8a86e','saturate(0.6) brightness(0.86) contrast(1.15)');GTC[3]=tintCanvas(st,'#e4f0ff','brightness(1.08)');GTC[2]=tintCanvas(st,'#8c8278','saturate(0.1) brightness(0.78)');GTC[5]=tintCanvas(st,'#9a7a6c','saturate(0.2) brightness(0.62)');SANDC=tintCanvas(st,'#f0d8a0','saturate(0.5) brightness(1.02)');GTC[6]=tintCanvas(st,'#c8ac84','saturate(0.3) brightness(0.92)');TILEC[2]=tintCanvas(t,'#c4b8b0','saturate(0.12) brightness(1.08)');TILEC[5]=tintCanvas(t,'#a89890','saturate(0.2) brightness(0.92)');});
   });
 }
+function drawSand(sx,sy,x,y,a){const t=ASSETS.meta.stiles[16+(x*7+y*13)%16];if(!t||!SANDC)return;if(a!=null){ctx.save();ctx.globalAlpha=a;}ctx.drawImage(SANDC,t[0],t[1],t[2],t[3],sx-t[4],sy-t[5],t[2],t[3]);if(a!=null)ctx.restore();}
+function drawSeaTile(sx,sy,x,y,t,wd){const V=[[sx,sy-HH],[sx+HW,sy],[sx,sy+HH],[sx-HW,sy]];ctx.save();ctx.beginPath();ctx.moveTo(V[0][0],V[0][1]-0.6);ctx.lineTo(V[1][0]+0.8,V[1][1]);ctx.lineTo(V[2][0],V[2][1]+0.6);ctx.lineTo(V[3][0]-0.8,V[3][1]);ctx.closePath();ctx.clip();
+  const deep=Math.min(1,(wd-2)/4);const c1=deep<0.25?'#3fc0d8':deep<0.6?'#2a90c0':'#1c64a0',c2=deep<0.25?'#2ea8c8':deep<0.6?'#2078b0':'#174f88';
+  const g=ctx.createLinearGradient(sx-HW,sy-HH,sx+HW,sy+HH);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.fillRect(sx-HW-1,sy-HH-1,TW+2,TH+2);
+  ctx.strokeStyle='rgba(255,255,255,0.22)';ctx.lineWidth=1.5;ctx.beginPath();for(let i=0;i<3;i++){const wx=sx+(((x*37+y*11+i*29)%70)-35)+Math.sin(t*0.9+x+i)*6,wy=sy+(((x*13+y*31+i*17)%30)-15);ctx.moveTo(wx-9,wy);ctx.quadraticCurveTo(wx,wy-3,wx+9,wy);}ctx.stroke();
+  if(((x*7+y*5)%6)===0){const tw=0.5+0.5*Math.sin(t*3+x*1.7+y);ctx.fillStyle=`rgba(255,255,255,${0.5*tw})`;ctx.fillRect(sx+((x*17)%30)-15,sy+((y*13)%14)-7,2,2);}
+  const nb=[[x,y-1,0,1],[x+1,y,1,2],[x,y+1,2,3],[x-1,y,3,0]];
+  for(const [nx,ny,a,b] of nb){const nk=idx(nx,ny);if(nx<0||ny<0||nx>=MW||ny>=MH||WD[nk]>=2)continue;const p1=V[a],p2=V[b],mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2;let vx=sx-mx,vy=sy-my;const l=Math.hypot(vx,vy);vx/=l;vy/=l;
+    const fo=3+2.5*Math.sin(t*1.6+x*0.8+y*0.6);ctx.strokeStyle='rgba(120,220,230,0.55)';ctx.lineWidth=14;ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,0.85)';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(p1[0]+vx*fo,p1[1]+vy*fo);ctx.lineTo(p2[0]+vx*fo,p2[1]+vy*fo);ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,0.35)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p1[0]+vx*(fo+5),p1[1]+vy*(fo+5));ctx.lineTo(p2[0]+vx*(fo+5),p2[1]+vy*(fo+5));ctx.stroke();}
+  ctx.restore();}
 function drawLavaTile(sx,sy,x,y,t){const V=[[sx,sy-HH],[sx+HW,sy],[sx,sy+HH],[sx-HW,sy]];ctx.save();ctx.beginPath();ctx.moveTo(V[0][0],V[0][1]-0.6);ctx.lineTo(V[1][0]+0.8,V[1][1]);ctx.lineTo(V[2][0],V[2][1]+0.6);ctx.lineTo(V[3][0]-0.8,V[3][1]);ctx.closePath();ctx.clip();
   {const bg=ctx.createLinearGradient(sx-HW,sy-HH,sx+HW,sy+HH);const q=Math.sin(x*0.9+y*1.7+t*0.6)*0.5+0.5;bg.addColorStop(0,q>0.5?'#e8641a':'#b8320a');bg.addColorStop(0.5,'#d84a0c');bg.addColorStop(1,q>0.5?'#a82806':'#f07a1c');ctx.fillStyle=bg;ctx.fillRect(sx-HW-1,sy-HH-1,TW+2,TH+2);
    ctx.strokeStyle='rgba(70,10,0,0.55)';ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<3;i++){const ox=((x*29+y*13+i*31)%60)-30,oy=((x*7+y*23+i*17)%26)-13;ctx.moveTo(sx+ox-10,sy+oy);ctx.quadraticCurveTo(sx+ox,sy+oy-5+Math.sin(t+i)*2,sx+ox+12,sy+oy+2);}ctx.stroke();}
@@ -495,6 +507,10 @@ function drawLavaTile(sx,sy,x,y,t){const V=[[sx,sy-HH],[sx+HW,sy],[sx,sy+HH],[sx
     ctx.strokeStyle='#5a1a08';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(p1[0]+vx*5,p1[1]+vy*5);ctx.lineTo(p2[0]+vx*5,p2[1]+vy*5);ctx.stroke();
     ctx.strokeStyle=`rgba(255,${200+ph*50|0},90,0.95)`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p1[0]+vx*8,p1[1]+vy*8);ctx.lineTo(p2[0]+vx*8,p2[1]+vy*8);ctx.stroke();}
   if(((x*13+y*7)%5)===0){const bt=(t*0.7+x*0.37)%1;ctx.fillStyle=`rgba(255,250,200,${(1-bt)*0.8})`;ctx.beginPath();ctx.arc(sx+((x*17)%20-10),sy+((y*11)%10-5),1.5+bt*3,0,6.283);ctx.fill();}
+  ctx.restore();}
+function drawGlint(x,y,col,s,t){ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(x,y);const R0=26*s;
+  const g=ctx.createRadialGradient(0,0,0,0,0,R0);g.addColorStop(0,hexA('#ffffff',0.9));g.addColorStop(0.25,hexA(col,0.7));g.addColorStop(1,hexA(col,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R0,0,6.283);ctx.fill();
+  ctx.rotate(t*0.6);for(let q=0;q<4;q++){const L=(q%2?18:30)*s;const lg=ctx.createLinearGradient(0,0,L,0);lg.addColorStop(0,hexA('#ffffff',0.95));lg.addColorStop(1,hexA(col,0));ctx.fillStyle=lg;ctx.beginPath();ctx.moveTo(0,-1.6*s);ctx.lineTo(L,0);ctx.lineTo(0,1.6*s);ctx.closePath();ctx.fill();ctx.rotate(1.5708);}
   ctx.restore();}
 function drawGT(id,z,sx,sy,sc){let A,c;if(typeof id==='string'){A=ASSETS.meta.gtiles;c=GTC[0];id=id.slice(1);}else{A=ASSETS.meta[ZATL[z]||'gtiles'];c=GTC[z]||GTC[0];}const t=A&&A[id];if(!t)return;sc=sc||1;ctx.drawImage(c,t[0],t[1],t[2],t[3],sx-t[4]*sc,sy-t[5]*sc,t[2]*sc,t[3]*sc);}
 const GTREE=[[240,241,242,243,248,249,250,251,252,253,254,255,240,252],[52,53,56,60,64,66,68,48,49,64,68,128,130],[52,53,56,60,64,66,68,48,49,62,58,128],[52,53,56,60,64,66,68,244,245,246,132,134,64,68],null,[52,53,56,60,64,66,68,48,49,62,58,128],['g104','g107','g111','g104','g107',132,133,'g108','g104','g107','g111',134]];
@@ -525,7 +541,12 @@ const WALLID=new Int16Array(N).fill(-1),WALLCUT=new Uint8Array(N);
     WALLID[k]=id;if(id>=0&&(isF(x-1,y)||isF(x,y-1)||isF(x-1,y-1)))WALLCUT[k]=1;}})();
 const GZ=new Int8Array(N).fill(-1);
 (function(){for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const k=idx(x,y);if(tiles[k]===T_WALL)continue;const z=zoneOf[k];if(z<0||!OUTDOOR[z])continue;
-  for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=MW||yy>=MH)continue;const kk=idx(xx,yy);if(GZ[kk]<0)GZ[kk]=z;}}})();
+  const RR=SEA[z]?9:4;for(let dy=-RR;dy<=RR;dy++)for(let dx=-RR;dx<=RR;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=MW||yy>=MH)continue;const kk=idx(xx,yy);if(GZ[kk]<0)GZ[kk]=z;}}})();
+const WD=new Uint8Array(N).fill(99);
+(function(){const q=[];for(let k=0;k<N;k++)if(tiles[k]!==T_WALL){WD[k]=0;q.push(k);}
+  for(let h=0;h<q.length;h++){const k=q[h],x=k%MW,y=k/MW|0,d=WD[k];if(d>=10)continue;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=MW||yy>=MH)continue;const kk=idx(xx,yy);if(WD[kk]>d+1){WD[kk]=d+1;q.push(kk);}}}})();
+const FD=new Uint8Array(N).fill(9);
+(function(){for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){const k=idx(x,y);if(tiles[k]===T_WALL)continue;let m=9;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){if(tiles[idx(x+dx,y+dy)]===T_WALL)m=Math.min(m,Math.max(Math.abs(dx),Math.abs(dy)));}FD[k]=m;}})();
 const CUTC={};const CUT_H=96;
 function drawWallCut(id,z,sx,sy){const key=z+'_'+id;let c=CUTC[key];const t=ASSETS.meta.tiles[id];if(!t)return;
   if(!c){const h=Math.min(t[3],Math.round(CUT_H+(t[3]-t[5])));const top=Math.max(0,t[3]-h);c=mk(t[2],t[3]-top);const g=c.getContext('2d');
@@ -1607,10 +1628,13 @@ function drawHero(x,y,t){
     if(!front&&wep)drawWep(wep,anim,t,dir,x,y,prog,wt);
     P.top=drawSpr(body,anim,t,dir,x,y,1.1,prog);
     if(front&&wep)drawWep(wep,anim,t,dir,x,y,prog,wt);
+    G.__glint=[anim,dir,prog];
     if(isG&&front)drawClawHand(anim,t,dir,x,y,prog,gcol,false,ghot,gsw);
     if(dualD&&!front)drawOffDagger(anim,t,dir,x,y,prog,wt);
     if(dualD){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=0.55+Math.sin(t*6)*0.15;drawSpr('wd',anim,t,dir,x,y,1.1,prog,0,'#d8f0ff');drawOffDagger(anim,t,dir,x,y,prog,'#d8f0ff');ctx.globalAlpha=0.3;drawSpr('wd',anim,t,dir,x+1,y,1.1,prog,0,'#ffffff');drawOffDagger(anim,t,dir,x-1,y,prog,'#ffffff');ctx.restore();}
     if(P.cls==='sns')drawSpr('sh',anim,t,dir,x,y,1.1,prog,0,wt);
+    {const w=P.eq.w;const EL=(w&&w.en)||0;let col=null,sz=0;if(w&&w.lk){col=legCol(w).hex;sz=1.25;}else if(EL>=10){col='#ffd56a';sz=1;}else if(w&&w.r>=1){col='#7dffd8';sz=0.8;}else if(EL>=5){col='#ffffff';sz=0.6;}
+      if(col&&!P.dead&&ASSETS&&!P.cls.startsWith('gnt')){const hp=handPt(anim,t,dir,prog);const L={sns:30,th:58,dag:16,bow:6}[P.cls]||20;const gx=x+(hp[0]+Math.cos(hp[2])*L)*1.1,gy=y+(hp[1]+Math.sin(hp[2])*L)*1.1;drawGlint(gx,gy,col,sz*(0.85+0.25*Math.sin(t*6)),t);}}
     SPR_BLEND=false;
     {const EL=(P.eq.w&&P.eq.w.en)||0;if(EL>=5&&!P.dead){const key=EL>=20?'red':EL>=15?'fire':EL>=10?'gold':'white';const hx={red:'#ff5a4a',fire:'#ff9a3a',gold:'#ffd56a',white:'#e8f0ff'}[key];
       glow(x,y-(P.top||80)*0.45,Math.min(56,26+EL*1.6),key,Math.min(0.45,0.25+0.15*Math.sin(t*4)+EL*0.012));
@@ -1888,13 +1912,14 @@ function render(t){
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
     const k=idx(x,y),tt=tiles[k];if(tt===T_WALL&&GZ[k]<0)continue;
     const sx=(x-y)*HW,sy=(x+y+1)*HH;if(sx<L-HW||sx>R+HW||sy<T-HH||sy>B)continue;
-    if(tt===T_WALL){drawGT((ROCKY[GZ[k]]?32:16)+(x*7+y*13)%16,GZ[k],sx,sy);continue;}
+    if(tt===T_WALL){if(SEA[GZ[k]]){if(WD[k]<=1)drawSand(sx,sy,x,y);else drawSeaTile(sx,sy,x,y,t,WD[k]);continue;}drawGT((ROCKY[GZ[k]]?32:16)+(x*7+y*13)%16,GZ[k],sx,sy);continue;}
     const z=Math.max(0,zoneOf[k]);
-    if(OUTDOOR[z]&&tt!==T_LAVA&&tt!==T_GATE){drawGT(ROCKY[z]?32+(x*7+y*13+tvar[k])%16:(decal[k]&&z===0)?32+(tvar[k]+x)%16:16+(x*7+y*13+tvar[k])%16,z,sx,sy);continue;}
+    if(SEA[z]&&tt===T_FLOOR&&FD[k]<=1){drawSand(sx,sy,x,y);continue;}
+    if(OUTDOOR[z]&&tt!==T_LAVA&&tt!==T_GATE){if(SEA[z]&&FD[k]===2){drawGT(16+(x*7+y*13+tvar[k])%16,z,sx,sy);drawSand(sx,sy,x,y,0.45);continue;}drawGT(ROCKY[z]?32+(x*7+y*13+tvar[k])%16:(decal[k]&&z===0)?32+(tvar[k]+x)%16:16+(x*7+y*13+tvar[k])%16,z,sx,sy);continue;}
     if(tt===T_LAVA){drawLavaTile(sx,sy,x,y,t);lavaList.push([sx,sy]);}
     else drawTile(decal[k]&&z!==6?48+(tvar[k]+x)%8:16+(x*7+y*13+tvar[k])%16,z,sx,sy);
   }
-  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=idx(x,y);if(tiles[k]!==T_FLOOR||block[k])continue;const z=zoneOf[k];if(z<0||!OUTDOOR[z])continue;const h=(x*73+y*151)%97;if(z===6){if(h%23)continue;const sx=(x-y)*HW,sy=(x+y+1)*HH;ctx.fillStyle='rgba(110,10,6,0.45)';ctx.beginPath();ctx.ellipse(sx+(h%9-4)*3,sy,8+h%7,3.5+h%3,0,0,6.283);ctx.fill();ctx.fillStyle='rgba(60,4,2,0.35)';ctx.beginPath();ctx.ellipse(sx+(h%9-4)*3+6,sy+2,4,2,0,0,6.283);ctx.fill();continue;}if(ROCKY[z]){if(h%17)continue;const sx=(x-y)*HW,sy=(x+y+1)*HH;drawGT(128+h%4,z,sx,sy,0.55);continue;}if(h%(z===1?14:9))continue;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=idx(x,y);if(tiles[k]!==T_FLOOR||block[k])continue;const z=zoneOf[k];if(z<0||!OUTDOOR[z])continue;const h=(x*73+y*151)%97;if(SEA[z]&&FD[k]<=1)continue;if(z===6){if(h%23)continue;const sx=(x-y)*HW,sy=(x+y+1)*HH;ctx.fillStyle='rgba(110,10,6,0.45)';ctx.beginPath();ctx.ellipse(sx+(h%9-4)*3,sy,8+h%7,3.5+h%3,0,0,6.283);ctx.fill();ctx.fillStyle='rgba(60,4,2,0.35)';ctx.beginPath();ctx.ellipse(sx+(h%9-4)*3+6,sy+2,4,2,0,0,6.283);ctx.fill();continue;}if(ROCKY[z]){if(h%17)continue;const sx=(x-y)*HW,sy=(x+y+1)*HH;drawGT(128+h%4,z,sx,sy,0.55);continue;}if(h%(z===1?14:9))continue;
     const sx=(x-y)*HW,sy=(x+y+1)*HH;if(sx<L-HW||sx>R+HW||sy<T-HH||sy>B+20)continue;drawGT((z===1?[122,123,124,125,126,127,128,131]:z===3?[112,113,116,117,118,119,120,121]:[112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127])[h%(z===1||z===3?8:16)],z,sx,sy,0.85);}
   for(const [sx,sy] of lavaList)glow(sx,sy,50,'fire',0.25+Math.sin(t*2+sx*0.05)*0.1);
   {const r0=ROOMS[0],[ax,ay]=iso(r0[0],r0[1]);const tt0=ASSETS.meta.tiles['265'];ctx.save();ctx.globalAlpha=0.9;ctx.drawImage(TILEC[0],tt0[0],tt0[1],tt0[2],tt0[3],ax-tt0[2]/2,ay-tt0[3]/2,tt0[2],tt0[3]);ctx.restore();
@@ -1918,7 +1943,7 @@ function render(t){
     for(let x=Math.max(x0,d-1-y1);x<=Math.min(x1,d-1-y0);x++){
       const y=d-1-x;if(y<y0||y>y1)continue;const k=idx(x,y),tt=tiles[k];
       const sx=(x-y)*HW,sy=(x+y+1)*HH;if(sx<L-HW||sx>R+HW||sy<T-HH||sy-WALLH>B)continue;
-      if(tt===T_WALL&&GZ[k]>=0){const h=(x*31+y*57)%101;if(WALLID[k]<0&&h%3)continue;const gz=GZ[k],L2=GTREE[gz];
+      if(tt===T_WALL&&GZ[k]>=0){const h=(x*31+y*57)%101;if(SEA[GZ[k]]){if(WD[k]!==1||h%5)continue;}else if(WALLID[k]<0&&h%3)continue;const gz=GZ[k],L2=GTREE[gz];
         const fade=(x+y+1>pd&&x+y<pd+6&&Math.abs((x-y)-pc)<3);if(fade)ctx.globalAlpha=0.38;drawGT(L2[h%L2.length],gz,sx+((h%7)-3)*3,sy,1+(h%5)*0.06);if(fade)ctx.globalAlpha=1;continue;}
       if(tt===T_WALL){const id=WALLID[k];if(id<0)continue;const z=zoneOf[k]<0?0:zoneOf[k];
         const fade=(x+y+1>pd&&x+y<pd+5&&Math.abs((x-y)-pc)<2.6);if(fade)ctx.globalAlpha=0.35;
