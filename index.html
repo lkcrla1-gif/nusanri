@@ -720,12 +720,13 @@ function makeItem(k,t,r,bn,z){t=clamp(t|0,0,2);r=clamp(r||0,0,2);z=clamp(z==null
   const n=r===2?4:r===1?2:0;if(n){const pool=Object.keys(OPTV).sort(()=>Math.random()-0.5).slice(0,n);it.o=pool.map(key=>[key,Math.max(1,Math.round(OPTV[key](z)*rand(0.6,1.0)))]);}
   return it;}
 function baseName(it){return it.k==='w'?CLS[it.c||P.cls].w[it.t]:IDB[it.k].n[it.t];}
-function itemName(it){return it?(it.en?'+'+it.en+' ':'')+(it.bn?it.bn+(it.set?' ':'의 ')+baseName(it):RAR[it.r].n+baseName(it)):'없음';}
+function wEn(it){return it&&P&&P.eq&&it===P.eq.w?(P.en||0):0;}
+function itemName(it){return it?(wEn(it)?'+'+wEn(it)+' ':'')+(it.bn?it.bn+(it.set?' ':'의 ')+baseName(it):RAR[it.r].n+baseName(it)):'없음';}
 const EN_ATK=[0,1,1,2,2,3,4,4,5,5,6,7,9,10,11,13,14,15,17,18,20];const EN_MAX=20,EN_P=[1,1,1,1,1,1,1,1,1,1,0.55,0.5,0.45,0.4,0.35,0.3,0.25,0.2,0.15,0.095];
-function enhanceOnce(){const w=P.eq.w;if(!w||(P.pots.ws||0)<=0)return null;const L=w.en||0;if(L>=EN_MAX)return null;P.pots.ws--;
-  if(Math.random()<EN_P[L]){w.en=L+1;sfx('level');return 'ok';}
-  if(Math.random()<0.5&&L>0){w.en=L-1;sfx('hit');return 'down';}sfx('hit');return 'fail';}
-function itemStats(it){const o={};if(!it)return o;const d=IDB[it.k];for(const key in STATN){if(d[key]){const v=d[key][it.t];if(v)o[key]=Math.max(1,Math.round(v*RAR[it.r].m));}}if(it.k==='w'&&it.r===2)o.atk=LEGATK;if(it.o)for(const [key,v] of it.o)o[key]=(o[key]||0)+v;if(it.en)o.atk=(o.atk||0)+EN_ATK[it.en];return o;}
+function enhanceOnce(){const w=P.eq.w;if(!w||(P.pots.ws||0)<=0)return null;const L=P.en||0;if(L>=EN_MAX)return null;P.pots.ws--;
+  if(Math.random()<EN_P[L]){P.en=w.en=L+1;sfx('level');return 'ok';}
+  if(Math.random()<0.5&&L>0){P.en=w.en=L-1;sfx('hit');return 'down';}sfx('hit');return 'fail';}
+function itemStats(it){const o={};if(!it)return o;const d=IDB[it.k];for(const key in STATN){if(d[key]){const v=d[key][it.t];if(v)o[key]=Math.max(1,Math.round(v*RAR[it.r].m));}}if(it.k==='w'&&it.r===2)o.atk=LEGATK;if(it.o)for(const [key,v] of it.o)o[key]=(o[key]||0)+v;if(wEn(it))o.atk=(o.atk||0)+EN_ATK[wEn(it)];return o;}
 function baseStats(k,t){const o={};const d=IDB[k];for(const key in STATN)if(d[key]&&d[key][t])o[key]=d[key][t];return o;}
 function itemScore(it){if(!it)return 0;const s=itemStats(it);return (s.atk||0)*3+(s.def||0)*4+(s.hp||0)*0.25+(s.mp||0)*0.1+(s.crit||0)*6+(s.spd||0)*4+(s.as||0)*5;}
 function isBetter(it){if(it.k==='w'&&it.c&&it.c!==P.cls&&it.r<2)return false;return itemScore(it)>itemScore(P.eq[it.k]);}
@@ -770,7 +771,7 @@ function skMul(id){return skLvMul(pl(id))*(1+stv('int')*0.012)*(1+eqSum().skp/10
 function atkMul(){return 1+eqSum().as/100+stv('dex')*0.006+0.04*pl('p_swift')+(buffOn('g')?0.5:0)+(buffOn('c')?0.5:0);}
 function syncSprites(){P.w=P.eq.w?P.eq.w.t:0;P.a=P.eq.a?ARMSPR[P.eq.a.t]:0;}
 function switchClass(c){if(!c||c===P.cls)return;P.slotsBy=P.slotsBy||{};P.slotsBy[P.cls]=P.slots.slice();P.cls=c;P.slots=(P.slotsBy[c]||SKDB.filter(s=>s.c===c&&pl(s.id)).map(s=>s.id).concat([null,null,null,null])).slice(0,4);autoSkillAlloc();showAnnounce(CLS[c].n+' 클래스','무기를 바꿔 클래스와 스킬이 바뀌었다');}
-function equip(it){if(it.k==='w'&&it.c)switchClass(it.c);const old=P.eq[it.k];const i=P.bag.indexOf(it);if(i>=0)P.bag.splice(i,1);
+function equip(it){if(it.k==='w')it.en=P.en||0;if(it.k==='w'&&it.c)switchClass(it.c);const old=P.eq[it.k];const i=P.bag.indexOf(it);if(i>=0)P.bag.splice(i,1);
   P.eq[it.k]=it;if(old&&!old.lk)P.bag.splice(Math.max(0,i),0,old);syncSprites();P.hp=Math.min(P.hp,maxHp());P.mp=Math.min(P.mp,maxMp());sfx('pick');}
 function unequip(k){if(k==='w'||k==='a'||!P.eq[k])return;if(P.bag.length>=BAG_MAX){addLog('가방이 가득 찼습니다.');return;}P.bag.push(P.eq[k]);P.eq[k]=null;P.hp=Math.min(P.hp,maxHp());P.mp=Math.min(P.mp,maxMp());}
 function dropTier(z,boss){let t=[0,0,1,1,2,2,2][Math.min(z,6)];if(z%2===1&&z<5&&(boss||Math.random()<0.12))t++;return clamp(t,0,2);}
@@ -779,7 +780,7 @@ function randSlot(){const w=[['w',2],['a',2],['g',1.5],['b',1.5],['h',1.5]];let 
 function loadSave(){return loadSaveKey('nusanri_save4')||loadSaveKey('nusanri_save4_bak');}
 function loadSaveKey(KEY){try{const raw=(localStorage.getItem(KEY)||'null').replace(/김태진/g,'태진').replace(/최성필/g,'성필').replace(/김대식/g,'대식').replace(/박찬우/g,'찬우').replace(/김진수/g,'진수').replace(/손정현/g,'정현');const s=JSON.parse(raw);return s&&typeof s.stage==='number'?s:null;}catch(e){return null;}}
 let started=false;
-function writeSave(){if(!started||!P||!G||G.over)return;try{const old=localStorage.getItem('nusanri_save4');if(old&&old.length>50)localStorage.setItem('nusanri_save4_bak',old);localStorage.setItem('nusanri_save4',JSON.stringify({v:2,stage:G.stage,lv:P.lv,exp:P.exp,eq:P.eq,bag:P.bag,leg:P.leg,pots:P.pots,hpP:P.pots.hp,mpP:P.pots.mp,time:G.time,tk:G.totalKills,dex:G.dex,ghostNext:G.ghostNext,cls:P.cls,name:P.name,pity:G.pity,frev:G.frev,slotsBy:P.slotsBy,kills:G.kills,cleared:G.cleared,st:P.st,skBy:P.skBy,slots:P.slots,sp:P.sp,stp:P.stp}));}catch(e){}}
+function writeSave(){if(!started||!P||!G||G.over)return;try{const old=localStorage.getItem('nusanri_save4');if(old&&old.length>50)localStorage.setItem('nusanri_save4_bak',old);localStorage.setItem('nusanri_save4',JSON.stringify({v:2,en:P.en||0,stage:G.stage,lv:P.lv,exp:P.exp,eq:P.eq,bag:P.bag,leg:P.leg,pots:P.pots,hpP:P.pots.hp,mpP:P.pots.mp,time:G.time,tk:G.totalKills,dex:G.dex,ghostNext:G.ghostNext,cls:P.cls,name:P.name,pity:G.pity,frev:G.frev,slotsBy:P.slotsBy,kills:G.kills,cleared:G.cleared,st:P.st,skBy:P.skBy,slots:P.slots,sp:P.sp,stp:P.stp}));}catch(e){}}
 addEventListener('pagehide',()=>{try{writeSave();}catch(e){}});
 function clearSave(){try{localStorage.removeItem('nusanri_save4');}catch(e){}}
 
@@ -798,9 +799,10 @@ function startGame(save,cls){
   P.buf={g:0,c:0};P.pots.g=save&&save.pots&&save.pots.g!=null?save.pots.g:2;P.pots.c=save&&save.pots&&save.pots.c!=null?save.pots.c:2;P.pots.ws=save&&save.pots&&save.pots.ws||0;
   const OW=[0,1,3,4,6,8],OA=[0,1,3,5,8];const conv=o=>o&&o.v!=null&&(o.k==='w'||o.k==='a')?{id:o.id,k:o.k,t:(o.k==='w'?OW:OA)[o.t]||0,r:o.r||0}:o;
   P.cls=(save&&save.cls)||cls||'sns';P.name=(save&&save.name)||'용사';P.slotsBy=(save&&save.slotsBy)||{};
-  if(save&&save.eq){P.eq=save.eq;}else{P.eq={w:makeItem('w',0,0,null,0),a:makeItem('a',0,0,null,0),g:null,b:null,h:null,r:null,n:null};}
+  if(save&&save.eq){P.eq=save.eq;}else{P.en=0;P.eq={w:makeItem('w',0,0,null,0),a:makeItem('a',0,0,null,0),g:null,b:null,h:null,r:null,n:null};}
   for(const [k] of SLOTS)if(!(k in P.eq))P.eq[k]=null;
   P.bag=save&&Array.isArray(save.bag)?save.bag.map(conv).filter(o=>o&&IDB[o.k]).slice(0,BAG_MAX):[];
+  {let e=save&&save.en!=null?save.en:0;if(save&&save.en==null){const ws=[P.eq&&P.eq.w].concat(P.bag||[],Object.values(P.leg||{}));for(const w of ws)if(w&&w.k==='w'&&w.en>e)e=w.en;}P.en=Math.min(EN_MAX,e|0);if(P.eq&&P.eq.w)P.eq.w.en=P.en;}
   if(!save){P.bag=CLSK.filter(c=>c!==P.cls).map(c=>{const it=makeItem('w',0,0,null,0);it.c=c;return it;});setTimeout(()=>addLog('가방에 무기 5종이 있습니다. 끼는 무기에 따라 클래스가 바뀝니다 (I).'),300);}
   itemSeq=1+Math.max(0,...Object.values(P.eq).filter(Boolean).map(o=>o.id||0),...P.bag.map(b=>b.id||0));syncSprites();
   P.hp=maxHp();P.mp=maxMp();
@@ -1292,7 +1294,7 @@ function renderPan(){
       <div style="font-size:.9rem;margin-top:.4rem">강화 공격력 <b style="color:#ffd56a">+${EN_ATK[L]}</b>${L<EN_MAX?` → 다음 +${EN_ATK[L+1]}`:''} <span style="color:var(--dim)">(10강 +6 · 16강 +14 · 20강 +20)</span></div>
       <div style="font-size:.9rem;margin-top:.3rem">${L>=EN_MAX?'<b style="color:#ff7a4a">최대 강화 달성!</b>':`다음 강화 성공 확률 <b style="color:${EN_P[L]<1?'#ff9a6a':'#8aff9a'}">${Math.round(EN_P[L]*100)}%</b>${EN_P[L]<1?' · 실패 시 50% 확률로 1단계 하락':''}`}</div>
       <div style="font-size:.95rem;margin-top:.5rem">보유 주문서 <b style="color:#ffe28a">${n}</b>장</div>
-      <div style="font-size:.72rem;color:var(--dim);margin-top:.3rem">10강까지는 100% 성공 · 아이템은 절대 파괴되지 않음 · 강화 수치는 무기마다 따로 붙습니다</div></div>`);
+      <div style="font-size:.72rem;color:var(--dim);margin-top:.3rem">10강까지는 100% 성공 · 아이템은 절대 파괴되지 않음 · 강화 수치는 캐릭터에 저장되어 무기를 바꿔도 그대로 유지됩니다</div></div>`);
     body.appendChild(box);
     const row=el('div','row2');row.style.cssText='display:flex;gap:.5rem;justify-content:center;margin:.6rem 0';
     const res=el('div','');res.style.cssText='text-align:center;min-height:1.4rem;font-weight:800';
