@@ -301,7 +301,7 @@ const ZONES=[
 ];
 const NSTAGE=6,FINAL=6;
 const STAGE_ROOM=[0,4,8,12,16,20,23];
-const ZB=[{hp:20,atk:4,def:0,exp:14},{hp:70,atk:12,def:2,exp:30},{hp:130,atk:20,def:4,exp:50},{hp:200,atk:28,def:6,exp:75},{hp:290,atk:36,def:9,exp:100},{hp:390,atk:45,def:12,exp:130},{hp:480,atk:53,def:15,exp:160},{hp:580,atk:61,def:18,exp:190},{hp:690,atk:70,def:21,exp:220},{hp:760,atk:75,def:23,exp:240}];
+const ZB=[{hp:24,atk:4,def:0,exp:14},{hp:140,atk:12,def:2,exp:30},{hp:170,atk:20,def:4,exp:50},{hp:225,atk:28,def:6,exp:75},{hp:290,atk:36,def:9,exp:100},{hp:390,atk:45,def:12,exp:130},{hp:480,atk:53,def:15,exp:160},{hp:580,atk:61,def:18,exp:190},{hp:690,atk:70,def:21,exp:220},{hp:760,atk:75,def:23,exp:240}];
 // [key,이름,스프라이트,색조,크기,체력x,공격x,방어x,속도,원거리]
 const MOBROWS=[
  [['m0a','광산 고블린','goblin',null,1.05,0.7,0.8,1,2.6],['m0b','고블린 정찰병','goblin','#b8c4a0',0.95,0.55,0.7,0.6,3.0],['m0c','고블린 투석병','goblin','#d0a880',1.0,0.55,0.75,0.6,2.2,'arrow'],
@@ -331,10 +331,10 @@ ZONE_MOBS[FINAL]=[];
 MT.spiderling={n:'새끼 개미귀신',spr:'antlion_small',sc:0.7,z:0,hp:20,atk:5,def:0,exp:3,spd:2.6,rng:0.9,cd:0.9,sz:0.55,draw:'hum'};
 MT.skel=MT.m1a;MT.archer=MT.m1b;MT.hound=MT.m4c;MT.dknight=MT.m4a;
 const BOSSES=[
- {k:'b0',n:'태진',title:'폐광의 광전사',spr:'hb0',sc:1.0,ai:'spider',hp:600,atk:10,def:1,exp:300,rng:1.6,spd:1.8,cd:1.3,glow:'red'},
- {k:'b1',n:'성필',title:'백골 기사단장',spr:'hb1',sc:1.0,ai:'bone',hp:1600,atk:18,def:3,exp:800,rng:1.5,spd:1.7,cd:1.4,glow:'red'},
- {k:'b2',n:'대식',title:'불꽃 도끼 군주',spr:'hb2',sc:1.05,ai:'lava',hp:3200,atk:26,def:5,exp:1500,rng:1.8,spd:1.4,cd:1.8,glow:'fire'},
- {k:'b3',n:'찬우',title:'서리 수호기사',spr:'hb3',sc:1.05,ai:'ice',hp:5200,atk:34,def:8,exp:2500,rng:1.8,spd:1.5,cd:1.7,glow:'blue'},
+ {k:'b0',n:'태진',title:'폐광의 광전사',spr:'hb0',sc:1.0,ai:'spider',hp:720,atk:10,def:1,exp:300,rng:1.6,spd:1.8,cd:1.3,glow:'red'},
+ {k:'b1',n:'성필',title:'백골 기사단장',spr:'hb1',sc:1.0,ai:'bone',hp:3200,atk:18,def:3,exp:800,rng:1.5,spd:1.7,cd:1.4,glow:'red'},
+ {k:'b2',n:'대식',title:'불꽃 도끼 군주',spr:'hb2',sc:1.05,ai:'lava',hp:4200,atk:26,def:5,exp:1500,rng:1.8,spd:1.4,cd:1.8,glow:'fire'},
+ {k:'b3',n:'찬우',title:'서리 수호기사',spr:'hb3',sc:1.05,ai:'ice',hp:5800,atk:34,def:8,exp:2500,rng:1.8,spd:1.5,cd:1.7,glow:'blue'},
  {k:'b4',n:'진수',title:'심연의 대마법사',spr:'hb4',sc:1.0,ai:'abyss',hp:7600,atk:42,def:11,exp:3800,rng:1.8,spd:1.9,cd:1.5,glow:'purple'},
  {k:'b5',n:'정현',title:'화염 검성',spr:'hb5',sc:1.1,ai:'dragon',hp:10500,atk:52,def:14,exp:5000,rng:1.8,spd:1.9,cd:1.5,glow:'fire'},
 ];
@@ -670,11 +670,11 @@ const BAG_MAX=30;let itemSeq=1;
 const SLOTS=[['w','무기'],['a','갑옷'],['g','장갑'],['b','신발'],['h','투구'],['r','반지'],['n','목걸이']];
 const SLOTN=Object.fromEntries(SLOTS);
 const IDB={
- w:{n:['','',''],atk:[4,11,22]},
- a:{n:['가죽 갑옷','사슬 갑옷','용린 갑옷'],def:[1,4,8],hp:[5,20,45]},
- g:{n:['가죽 장갑','강철 건틀릿','용린 장갑'],def:[0,1,3],atk:[1,3,5],as:[1,3,6]},
- b:{n:['가죽 신발','강철 장화','용린 장화'],def:[0,1,3],spd:[2,4,7]},
- h:{n:['가죽 모자','강철 투구','용골 투구'],def:[1,3,5],hp:[5,15,30]},
+ w:{n:['','',''],atk:[5,8,11]},
+ a:{n:['가죽 갑옷','사슬 갑옷','용린 갑옷'],def:[2,4,6],hp:[10,20,30]},
+ g:{n:['가죽 장갑','강철 건틀릿','용린 장갑'],def:[1,1,2],atk:[1,2,3],as:[2,3,5]},
+ b:{n:['가죽 신발','강철 장화','용린 장화'],def:[1,1,2],spd:[3,4,6]},
+ h:{n:['가죽 모자','강철 투구','용골 투구'],def:[1,2,3],hp:[10,15,20]},
  r:{n:['반지','반지','반지']},
  n:{n:['목걸이','목걸이','목걸이']},
 };
@@ -688,6 +688,7 @@ const CLS={
 const CLSK=Object.keys(CLS);
 function C(){return CLS[(P&&P.cls)||'sns'];}
 const OPTV={atk:z=>1+z*0.9,def:z=>1+z*0.6,hp:z=>6+z*7,mp:z=>4+z*4,crit:z=>1+z*0.4,as:z=>1+z*0.6,spd:z=>1+z*0.5};
+const LEGATK=18;
 const STATN={atk:'공격력',def:'방어력',hp:'체력',mp:'마나',crit:'치명타 확률 %',critd:'치명타 피해 %',as:'공격속도 %',spd:'이동속도 %',atkp:'공격력 %',hpp:'최대 체력 %',ls:'흡혈 %',skp:'스킬 피해 %',cdr:'재사용 대기 감소 %',proc:'번개 발동 확률 %'};
 const LEGOPT={atkp:[10,40],critd:[20,80],crit:[5,20],as:[10,30],spd:[5,20],ls:[2,8],skp:[15,50],cdr:[10,30],proc:[10,25],hpp:[10,30]};
 const ARMSPR=[1,2,4];
@@ -724,7 +725,7 @@ const EN_ATK=[0,1,1,2,2,3,4,4,5,5,6,7,9,10,11,13,14,15,17,18,20];const EN_MAX=20
 function enhanceOnce(){const w=P.eq.w;if(!w||(P.pots.ws||0)<=0)return null;const L=w.en||0;if(L>=EN_MAX)return null;P.pots.ws--;
   if(Math.random()<EN_P[L]){w.en=L+1;sfx('level');return 'ok';}
   if(Math.random()<0.5&&L>0){w.en=L-1;sfx('hit');return 'down';}sfx('hit');return 'fail';}
-function itemStats(it){const o={};if(!it)return o;const d=IDB[it.k];for(const key in STATN){if(d[key]){const v=d[key][it.t];if(v)o[key]=Math.max(1,Math.round(v*RAR[it.r].m));}}if(it.o)for(const [key,v] of it.o)o[key]=(o[key]||0)+v;if(it.en)o.atk=(o.atk||0)+EN_ATK[it.en];return o;}
+function itemStats(it){const o={};if(!it)return o;const d=IDB[it.k];for(const key in STATN){if(d[key]){const v=d[key][it.t];if(v)o[key]=Math.max(1,Math.round(v*RAR[it.r].m));}}if(it.k==='w'&&it.r===2)o.atk=LEGATK;if(it.o)for(const [key,v] of it.o)o[key]=(o[key]||0)+v;if(it.en)o.atk=(o.atk||0)+EN_ATK[it.en];return o;}
 function baseStats(k,t){const o={};const d=IDB[k];for(const key in STATN)if(d[key]&&d[key][t])o[key]=d[key][t];return o;}
 function itemScore(it){if(!it)return 0;const s=itemStats(it);return (s.atk||0)*3+(s.def||0)*4+(s.hp||0)*0.25+(s.mp||0)*0.1+(s.crit||0)*6+(s.spd||0)*4+(s.as||0)*5;}
 function isBetter(it){if(it.k==='w'&&it.c&&it.c!==P.cls&&it.r<2)return false;return itemScore(it)>itemScore(P.eq[it.k]);}
@@ -753,11 +754,11 @@ function stv(k){return ((P.st&&P.st[k])||5)-5;}
 function skMap(){P.skBy=P.skBy||{};return P.skBy[P.cls]||(P.skBy[P.cls]={});}
 function pl(id){return (P&&P.skBy&&P.skBy[P.cls]&&P.skBy[P.cls][id])||0;}
 function spLeft(){let u=0;const m=(P.skBy&&P.skBy[P.cls])||{};for(const k in m)u+=m[k];return Math.max(0,P.lv-u);}
-function maxHp(){const E=eqSum();return Math.round((60+8*P.lv+stv('vit')*3.6+E.hp)*(1+0.04*pl('p_skin')+(C().hp||0)+E.hpp/100));}
+function maxHp(){const E=eqSum();return Math.round((60+9*P.lv+stv('vit')*3.6+E.hp)*(1+0.04*pl('p_skin')+(C().hp||0)+E.hpp/100));}
 function maxMp(){return Math.round(30+4*P.lv+stv('int')*2.4+eqSum().mp);}
 function lifeSteal(){return (C().ls||0)+0.01*pl('p_life')+eqSum().ls/100;}
-function atkV(){const E=eqSum();return Math.round((4+0.25*P.lv+stv('str')*0.18+E.atk)*(1+0.05*pl('p_sword')+E.atkp/100));}
-function defV(){return Math.round((0.2*P.lv+stv('vit')*0.09+eqSum().def)*(1+0.05*pl('p_skin')+(C().def||0)));}
+function atkV(){const E=eqSum();return Math.round((4+0.7*P.lv+stv('str')*0.18+E.atk)*(1+0.05*pl('p_sword')+E.atkp/100));}
+function defV(){return Math.round((0.35*P.lv+stv('vit')*0.09+eqSum().def)*(1+0.05*pl('p_skin')+(C().def||0)));}
 function critV(){return 0.08+eqSum().crit/100+stv('dex')*0.0018+0.03*pl('p_crit')+(C().crit||0);}
 function critMul(){return 1.8+0.1*pl('p_crit')+eqSum().critd/100;}
 function buffOn(k){return P.buf&&P.buf[k]>0;}
