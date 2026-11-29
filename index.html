@@ -148,7 +148,7 @@ button.b:disabled{opacity:.6;cursor:wait}
 <div id="pan" hidden>
   <div class="invbox panbox" role="dialog" aria-label="캐릭터와 도감">
     <div class="invhead"><b id="panTitle">캐릭터</b><button class="x" id="panClose" aria-label="닫기">✕</button></div>
-    <div class="tabs" id="panTabs"><button data-t="stat">능력치</button><button data-t="skill">스킬</button><button data-t="idex">아이템 도감</button><button data-t="mdex">몬스터 도감</button></div>
+    <div class="tabs" id="panTabs"><button data-t="stat">능력치</button><button data-t="skill">스킬</button><button data-t="enh">무기 강화</button><button data-t="idex">아이템 도감</button><button data-t="mdex">몬스터 도감</button></div>
     <div id="panBody"></div>
   </div>
 </div>
@@ -682,8 +682,12 @@ function makeItem(k,t,r,bn,z){t=clamp(t|0,0,2);r=clamp(r||0,0,2);z=clamp(z==null
   const n=r===2?4:r===1?2:0;if(n){const pool=Object.keys(OPTV).sort(()=>Math.random()-0.5).slice(0,n);it.o=pool.map(key=>[key,Math.max(1,Math.round(OPTV[key](z)*rand(0.6,1.0)))]);}
   return it;}
 function baseName(it){return it.k==='w'?CLS[it.c||P.cls].w[it.t]:IDB[it.k].n[it.t];}
-function itemName(it){return it?(it.bn?it.bn+(it.set?' ':'의 ')+baseName(it):RAR[it.r].n+baseName(it)):'없음';}
-function itemStats(it){const o={};if(!it)return o;const d=IDB[it.k];for(const key in STATN){if(d[key]){const v=d[key][it.t];if(v)o[key]=Math.max(1,Math.round(v*RAR[it.r].m));}}if(it.o)for(const [key,v] of it.o)o[key]=(o[key]||0)+v;return o;}
+function itemName(it){return it?(it.en?'+'+it.en+' ':'')+(it.bn?it.bn+(it.set?' ':'의 ')+baseName(it):RAR[it.r].n+baseName(it)):'없음';}
+const EN_MAX=20,EN_P=[1,1,1,1,1,1,1,1,1,1,0.55,0.5,0.45,0.4,0.35,0.3,0.25,0.2,0.15,0.095];
+function enhanceOnce(){const w=P.eq.w;if(!w||(P.pots.ws||0)<=0)return null;const L=w.en||0;if(L>=EN_MAX)return null;P.pots.ws--;
+  if(Math.random()<EN_P[L]){w.en=L+1;sfx('level');return 'ok';}
+  if(Math.random()<0.5&&L>0){w.en=L-1;sfx('hit');return 'down';}sfx('hit');return 'fail';}
+function itemStats(it){const o={};if(!it)return o;const d=IDB[it.k];for(const key in STATN){if(d[key]){const v=d[key][it.t];if(v)o[key]=Math.max(1,Math.round(v*RAR[it.r].m));}}if(it.o)for(const [key,v] of it.o)o[key]=(o[key]||0)+v;if(it.en)o.atk=(o.atk||0)+it.en;return o;}
 function baseStats(k,t){const o={};const d=IDB[k];for(const key in STATN)if(d[key]&&d[key][t])o[key]=d[key][t];return o;}
 function itemScore(it){if(!it)return 0;const s=itemStats(it);return (s.atk||0)*3+(s.def||0)*4+(s.hp||0)*0.25+(s.mp||0)*0.1+(s.crit||0)*6+(s.spd||0)*4+(s.as||0)*5;}
 function isBetter(it){if(it.k==='w'&&it.c&&it.c!==P.cls&&it.r<2)return false;return itemScore(it)>itemScore(P.eq[it.k]);}
@@ -751,7 +755,7 @@ function startGame(save,cls){
   P={x:r[0]+0.5,y:r[1]+0.5,lv:save?save.lv:1,exp:save?save.exp:0,w:save?save.w:0,a:save?save.a:0,pots:{hp:save?save.hpP:5,mp:save?save.mpP:5},
     face:1,anim:0,moving:false,atkCd:0,swing:0,hitDone:true,target:null,moveTarget:null,cds:{},potCd:0,inv:1.5,dead:false,exploreGoal:null,stuckT:0};
   P.st=(save&&save.st)||{str:5,vit:5,dex:5,int:5};P.skBy=(save&&save.skBy)||{};P.leg=(save&&save.leg)||{};if(save&&save.eq&&save.eq.w&&save.eq.w.lk)save.eq.w=P.leg[save.eq.w.lk]||save.eq.w;P.slots=(save&&save.slots)||[null,null,null,null];Object.defineProperty(P,'sp',{get:spLeft,set(){},configurable:true});P.stp=save&&save.stp!=null?save.stp:(P.lv-1)*5;P.cds={};
-  P.buf={g:0,c:0};P.pots.g=save&&save.pots&&save.pots.g!=null?save.pots.g:2;P.pots.c=save&&save.pots&&save.pots.c!=null?save.pots.c:2;
+  P.buf={g:0,c:0};P.pots.g=save&&save.pots&&save.pots.g!=null?save.pots.g:2;P.pots.c=save&&save.pots&&save.pots.c!=null?save.pots.c:2;P.pots.ws=save&&save.pots&&save.pots.ws||0;
   const OW=[0,1,3,4,6,8],OA=[0,1,3,5,8];const conv=o=>o&&o.v!=null&&(o.k==='w'||o.k==='a')?{id:o.id,k:o.k,t:(o.k==='w'?OW:OA)[o.t]||0,r:o.r||0}:o;
   P.cls=(save&&save.cls)||cls||'sns';P.name=(save&&save.name)||'용사';P.slotsBy=(save&&save.slotsBy)||{};
   if(save&&save.eq){P.eq=save.eq;}else{P.eq={w:makeItem('w',0,0,null,0),a:makeItem('a',0,0,null,0),g:null,b:null,h:null,r:null,n:null};}
@@ -846,8 +850,10 @@ function killMonster(m){
   const z=Math.min(m.zone,FINAL);
   if(m.s.boss){bossDown(m);return;}
   if(m.s.mini){dropEq(m.x-0.3,m.y,makeAcc('r',m.s.n));dropEq(m.x+0.3,m.y,makeAcc('n',m.s.n));dropItem(m.x+0.4,m.y,'hp');dropItem(m.x-0.4,m.y,'mp');if(Math.random()<0.5)dropItem(m.x,m.y+0.4,Math.random()<0.5?'g':'c');
+    dropItem(m.x,m.y-0.4,'ws');dropItem(m.x+0.2,m.y-0.5,'ws');
     G.dex.gh=G.dex.gh||{};G.dex.gh[m.zone]=(G.dex.gh[m.zone]||0)+1;showAnnounce(m.s.n+' 처치!','망령의 장신구를 얻었다');return;}
   if(m.summon)return;
+  if(m.zone<NSTAGE&&Math.random()<0.32)dropItem(m.x+0.3,m.y-0.2,'ws');
   if(Math.random()<0.3)dropItem(m.x,m.y,'hp');
   if(Math.random()<0.16)dropItem(m.x+0.3,m.y,'mp');
   if(Math.random()<0.03)dropItem(m.x,m.y-0.3,'g');
@@ -1010,7 +1016,7 @@ function bossCinematic(m,s,bi){const T=TRIO.find(q=>q.z===s);const who=T?T.name:
     const legs=CLSK.filter(c=>P.leg[legKey(s,c)]).length;$('btReward').innerHTML=`<span>전설 무기 보관함 <b>${Object.keys(P.leg).length} / 40</b></span><span>레벨 <b>${P.lv}</b></span><span>진행 <b>${s+1} / 7</b></span>`;
     const q=$('btQuote');q.textContent='';let i=0;clearInterval(ov._iv);ov._iv=setInterval(()=>{q.textContent='“'+line.slice(0,++i)+(i>=line.length?'”':'');if(i>=line.length)clearInterval(ov._iv);},45);
     ov.hidden=false;$('btOk').focus();$('btOk').onclick=()=>{ov.hidden=true;clearInterval(ov._iv);running=true;finish();};},1300);}
-function bossDown(m){
+function bossDown(m){for(let q=0;q<5;q++)dropItem(m.x+Math.cos(q*1.26)*0.8,m.y+Math.sin(q*1.26)*0.8,'ws');
   G.bossBar=null;shake=14;
   for(let i=0;i<5;i++)setTimeout(()=>burst(m.x+rand(-0.8,0.8),m.y+rand(-0.8,0.8),'#ffcc66',20,200,true),i*120);
   const s=m.s.z;const bi=BOSSES.findIndex(b=>b.n===m.s.n);
@@ -1198,7 +1204,26 @@ function statTxt(o){return Object.keys(o).map(k=>STATN[k]+' '+o[k]).join(' · ')
 function renderPan(){
   const body=byId('panBody');body.innerHTML='';
   for(const b of byId('panTabs').children)b.classList.toggle('on',b.dataset.t===panTab);
-  byId('panTitle').textContent={stat:'능력치',skill:'스킬',idex:'아이템 도감',mdex:'몬스터 도감'}[panTab];
+  byId('panTitle').textContent={enh:'무기 강화',stat:'능력치',skill:'스킬',idex:'아이템 도감',mdex:'몬스터 도감'}[panTab];
+  if(panTab==='enh'){const w=P.eq.w,L=w?(w.en||0):0,n=P.pots.ws||0;
+    const box=el('div','',`<div style="text-align:center;padding:.6rem 0 .3rem"><div style="font-size:.8rem;color:var(--dim)">장착 무기</div>
+      <div style="font-size:1.25rem;font-weight:900;color:${w&&w.lk?'#ffb070':'#f2dca6'};margin:.2rem 0">${w?itemName(w):'없음'}</div>
+      <div style="font-size:2.2rem;font-weight:900;color:${L>=15?'#ff7a4a':L>=10?'#ffd56a':'#fff'}">+${L} <span style="font-size:1rem;color:var(--dim)">/ ${EN_MAX}</span></div>
+      <div style="height:8px;background:#1a1410;border-radius:4px;margin:.4rem 1rem"><div style="height:100%;width:${L/EN_MAX*100}%;background:linear-gradient(90deg,#d9b46a,#ff7a3a);border-radius:4px"></div></div>
+      <div style="font-size:.9rem;margin-top:.4rem">강화 공격력 <b style="color:#ffd56a">+${L}</b> (20강 = +20)</div>
+      <div style="font-size:.9rem;margin-top:.3rem">${L>=EN_MAX?'<b style="color:#ff7a4a">최대 강화 달성!</b>':`다음 강화 성공 확률 <b style="color:${EN_P[L]<1?'#ff9a6a':'#8aff9a'}">${Math.round(EN_P[L]*100)}%</b>${EN_P[L]<1?' · 실패 시 50% 확률로 1단계 하락':''}`}</div>
+      <div style="font-size:.95rem;margin-top:.5rem">보유 주문서 <b style="color:#ffe28a">${n}</b>장</div>
+      <div style="font-size:.72rem;color:var(--dim);margin-top:.3rem">10강까지는 100% 성공 · 아이템은 절대 파괴되지 않음 · 강화 수치는 무기마다 따로 붙습니다</div></div>`);
+    body.appendChild(box);
+    const row=el('div','row2');row.style.cssText='display:flex;gap:.5rem;justify-content:center;margin:.6rem 0';
+    const res=el('div','');res.style.cssText='text-align:center;min-height:1.4rem;font-weight:800';
+    const go=(times)=>{let ok=0,dn=0,fl=0,used=0;for(let i=0;i<times;i++){const r=enhanceOnce();if(!r)break;used++;if(r==='ok')ok++;else if(r==='down')dn++;else fl++;}
+      bagDirty=true;renderPan();const r2=byId('panBody').querySelector('.enhres');if(r2){r2.innerHTML=used?`주문서 ${used}장 사용 · <span style="color:#8aff9a">성공 ${ok}</span> · <span style="color:#ffd56a">실패 ${fl}</span> · <span style="color:#ff6a5a">하락 ${dn}</span>`:'주문서가 없거나 이미 최대입니다';}
+      if(ok&&P.eq.w){const [sx,sy]=iso(P.x,P.y);ftext(sx,sy-100,'+'+P.eq.w.en+' 강화 성공!','#ffd56a',18);}};
+    for(const [lab,tm] of [['1회 강화',1],['10회 연속',10],['50회 연속',50]]){const bt=el('button','',lab);bt.style.cssText='padding:.55rem .9rem;font-weight:900';bt.disabled=!w||n<=0||L>=EN_MAX;bt.onclick=()=>go(tm);row.appendChild(bt);}
+    body.appendChild(row);res.className='enhres';body.appendChild(res);
+    const tb=el('div','',`<div style="font-size:.75rem;color:var(--dim);text-align:center;line-height:1.7">구간별 성공 확률: 10→11 55% · 11→12 50% · 12→13 45% · 13→14 40% · 14→15 35% · 15→16 30% · 16→17 25% · 17→18 20% · 18→19 15% · 19→20 9.5%<br>평균 약 1,000장으로 20강 · 주문서는 필드 몬스터(약 30%)·망령(2장)·보스(5장)가 떨어뜨림</div>`);body.appendChild(tb);
+    return;}
   if(panTab==='stat'){
     const top=el('div','pts',`${C().n} · 남은 능력치 포인트 <b>${P.stp}</b> <span style="color:var(--dim);font-size:.75rem">(레벨당 5)</span>`);const rb=el('button','','초기화');rb.onclick=()=>{P.st={str:5,vit:5,dex:5,int:5};P.stp=(P.lv-1)*5;P.hp=Math.min(P.hp,maxHp());P.mp=Math.min(P.mp,maxMp());renderPan();addLog('능력치를 초기화했습니다.');};top.appendChild(rb);body.appendChild(top);
     const list=el('div','list');
@@ -1476,6 +1501,7 @@ function updateTeles(dt){
 function updateItems(dt){
   for(const it of items){it.t+=dt;const d=Math.hypot(P.x-it.x,P.y-it.y);
     if(it.item&&it.item.lk&&!P.dead&&it.t>0.9){const k=Math.min(1,dt*(3+it.t*2));it.x+=(P.x-it.x)*k;it.y+=(P.y-it.y)*k;if(it.t>2.6){it.x=P.x;it.y=P.y;}}
+    else if(it.kind==='ws'&&d<7&&!P.dead&&it.t>0.5){const k=Math.min(1,dt*5);it.x+=(P.x-it.x)*k;it.y+=(P.y-it.y)*k;}
     else if(d<2&&!P.dead){it.x+=(P.x-it.x)*Math.min(1,dt*6);it.y+=(P.y-it.y)*Math.min(1,dt*6);}
     if(d<0.5&&!P.dead&&it.item&&P.bag.length>=BAG_MAX&&G.auto){P.bag=P.bag.filter(e=>isBetter(e)||(e.k==='w'&&e.r===2));}
     if((d<0.5||it.t>2.6)&&!P.dead&&it.item&&it.item.lk){it.taken=true;const e=it.item;if(!P.leg[e.lk]){P.leg[e.lk]=e;sfx('level');showAnnounce(itemName(e),'전설 무기 보관함에 등록 ('+Object.keys(P.leg).length+'/30)');addLog('전설 획득: '+itemName(e));
@@ -1484,6 +1510,7 @@ function updateItems(dt){
     if(d<0.5&&!P.dead){it.taken=true;sfx('pick');const [sx,sy]=iso(P.x,P.y);
       if(!it.item&&it.kind==='hp'){P.pots.hp=Math.min(99,P.pots.hp+1);ftext(sx,sy-64,'빨간 물약','#ff9a9a',12);}
       else if(!it.item&&it.kind==='mp'){P.pots.mp=Math.min(99,P.pots.mp+1);ftext(sx,sy-64,'파란 물약','#9ac0ff',12);}
+      else if(!it.item&&it.kind==='ws'){P.pots.ws=(P.pots.ws||0)+1;ftext(sx,sy-64,'무기 강화 주문서','#ffe28a',12);}
       else if(!it.item&&(it.kind==='g'||it.kind==='c')){P.pots[it.kind]=Math.min(99,P.pots[it.kind]+1);ftext(sx,sy-64,POTN[it.kind],it.kind==='g'?'#8affa0':'#d08aff',12);}
       else if(it.item){const e=it.item;P.bag.push(e);ftext(sx,sy-90,itemName(e),RAR[e.r].c,13);
         const better=isBetterSame(e);
@@ -1779,6 +1806,8 @@ function drawItem0(it,t,x,y){const b=Math.sin(t*4+it.x*3)*2;
     if(it.kind==='w'){ctx.rotate(0.8);drawBlade(20,WEAP[it.tier].c,null,1.8);}
     else{ctx.fillStyle=ARM[it.tier].c;rrect(-6,-8,12,13,3);ctx.fill();ctx.fillStyle=shade(ARM[it.tier].c,30);ctx.beginPath();ctx.ellipse(-6,-7,3.5,2.5,0,0,6.28);ctx.ellipse(6,-7,3.5,2.5,0,0,6.28);ctx.fill();}
     ctx.restore();
+  }else if(it.kind==='ws'){shadowE(x,y,6);glow(x,y-6,14,'gold',0.4+Math.sin(t*5+it.x)*0.15);ctx.save();ctx.translate(x,y-7+b*0.5);ctx.rotate(-0.35);
+    ctx.fillStyle='#e8d6a8';ctx.fillRect(-7,-3.5,14,7);ctx.fillStyle='#b8925a';ctx.beginPath();ctx.ellipse(-7,0,2,4,0,0,6.28);ctx.ellipse(7,0,2,4,0,0,6.28);ctx.fill();ctx.fillStyle='#c0302a';ctx.fillRect(-1.5,-3.5,3,7);ctx.strokeStyle='#6a4a22';ctx.lineWidth=0.6;ctx.beginPath();ctx.moveTo(-4,-1);ctx.lineTo(-2.5,-1);ctx.moveTo(2.5,1);ctx.lineTo(4.5,1);ctx.stroke();ctx.restore();
   }else{
     shadowE(x,y,5);const c={hp:'#d02020',mp:'#2050e0',g:'#20b040',c:'#9a40e0'}[it.kind]||'#888';ctx.save();ctx.translate(x,y-6+b*0.5);
     ctx.fillStyle=c;ctx.beginPath();ctx.arc(0,0,4.2,0,6.28);ctx.fill();ctx.fillRect(-1.6,-7,3.2,4);ctx.fillStyle='#8a6a40';ctx.fillRect(-2,-8.5,4,2);ctx.fillStyle='rgba(255,255,255,0.6)';ctx.fillRect(-2.2,-2,1.3,2);ctx.restore();
