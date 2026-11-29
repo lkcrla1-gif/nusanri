@@ -1482,9 +1482,9 @@ function updateItems(dt){
       if(G.auto&&e.c===P.cls&&itemScore(e)>itemScore(P.eq.w))equip(e);}continue;}
     if(d<0.5&&!P.dead&&it.item&&P.bag.length>=BAG_MAX){if(!it.warned){it.warned=1;addLog('가방이 가득 찼습니다. 가방(I)에서 버려 주세요.');}continue;}
     if(d<0.5&&!P.dead){it.taken=true;sfx('pick');const [sx,sy]=iso(P.x,P.y);
-      if(!it.item&&it.kind==='hp'){P.pots.hp=Math.min(20,P.pots.hp+1);ftext(sx,sy-64,'빨간 물약','#ff9a9a',12);}
-      else if(!it.item&&it.kind==='mp'){P.pots.mp=Math.min(20,P.pots.mp+1);ftext(sx,sy-64,'파란 물약','#9ac0ff',12);}
-      else if(!it.item&&(it.kind==='g'||it.kind==='c')){P.pots[it.kind]=Math.min(20,P.pots[it.kind]+1);ftext(sx,sy-64,POTN[it.kind],it.kind==='g'?'#8affa0':'#d08aff',12);}
+      if(!it.item&&it.kind==='hp'){P.pots.hp=Math.min(99,P.pots.hp+1);ftext(sx,sy-64,'빨간 물약','#ff9a9a',12);}
+      else if(!it.item&&it.kind==='mp'){P.pots.mp=Math.min(99,P.pots.mp+1);ftext(sx,sy-64,'파란 물약','#9ac0ff',12);}
+      else if(!it.item&&(it.kind==='g'||it.kind==='c')){P.pots[it.kind]=Math.min(99,P.pots[it.kind]+1);ftext(sx,sy-64,POTN[it.kind],it.kind==='g'?'#8affa0':'#d08aff',12);}
       else if(it.item){const e=it.item;P.bag.push(e);ftext(sx,sy-90,itemName(e),RAR[e.r].c,13);
         const better=isBetterSame(e);
         if(better&&G.auto){equip(e);showAnnounce(itemName(e),SLOTN[e.k]+' 자동 장착');}
