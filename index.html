@@ -476,7 +476,7 @@ function tintCanvas(img,mul,filter){const c=mk(img.width,img.height),g=c.getCont
   if(mul){g.globalCompositeOperation='multiply';g.fillStyle=mul;g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='destination-in';g.drawImage(img,0,0);}return c;}
 function loadAssets(){
   return fetch('assets/meta.json').then(r=>r.json()).then(meta=>{
-    const names=new Set(Object.values(meta.sprites).map(s=>s.img));names.add('tiles.webp');names.add('gtiles.webp');names.add('stiles.webp');const imgs={};let done=0;const total=names.size;
+    const names=new Set(Object.entries(meta.sprites).filter(([k])=>!k.startsWith('hc_')).map(([k,s])=>s.img));names.add('tiles.webp');names.add('gtiles.webp');names.add('stiles.webp');const imgs={};let done=0;const total=names.size;
     return Promise.all([...names].map(n=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{imgs[n]=im;done++;setLoad(done/total);res();};im.onerror=()=>rej(new Error(n));im.src='assets/'+n;})))
       .then(()=>{ASSETS={meta,imgs};const t=imgs['tiles.webp'];
         TILEC[0]=tintCanvas(t,null,'brightness(1.12)');TILEC[1]=tintCanvas(t,'#aab6d4','saturate(0.35) brightness(1.15)');
@@ -1518,7 +1518,9 @@ function drawBlade(len,col,glowC,wide){
   ctx.fillStyle='#d9b46a';ctx.fillRect(-5,-5,10,2.4);ctx.fillStyle='#3a2414';ctx.fillRect(-1,-4,2,6);ctx.fillStyle='#d9b46a';ctx.beginPath();ctx.arc(0,3,1.6,0,6.28);ctx.fill();
   if(glowC){for(let i=1;i<=3;i++)glow(0,-len*i/4,8,glowC,0.35);}
 }
-function heroBody(cls,t){const n='hc_'+(cls||P.cls)+(t==null?(P.eq&&P.eq.a?P.eq.a.t:0):t);return ASSETS&&ASSETS.meta.sprites[n]?n:'hero'+(t==null?P.a:ARMSPR[t]);}
+const LAZY={};function lazyImg(fn){if(!ASSETS||ASSETS.imgs[fn])return true;if(!LAZY[fn]){LAZY[fn]=1;const im=new Image();im.onload=()=>{ASSETS.imgs[fn]=im;};im.onerror=()=>{LAZY[fn]=0;};im.src='assets/'+fn;}return false;}
+function heroBody(cls,t){const n='hc_'+(cls||P.cls)+(t==null?(P.eq&&P.eq.a?P.eq.a.t:0):t);const S=ASSETS&&ASSETS.meta.sprites[n];if(S&&lazyImg(S.img))return n;
+  if(ASSETS)for(const c of CLSK)for(let q=0;q<3;q++)if(c===(cls||P.cls))lazyImg('hc_'+c+q+'.webp');return 'hero'+(t==null?P.a:ARMSPR[t]);}
 function drawHero(x,y,t){
   if(ASSETS&&P.eq){const dir=P.dir??6;let anim='stance',prog=null;
     if(P.dead){anim='die';prog=Math.min(0.999,(gt-(P.deadAt??gt))/0.8);}else if(P.swing>0){const cb=P.combo||0;anim=P.cls==='bow'?'shoot':P.cls==='gnt'?(cb===2?'attack':'cast'):((P.cls==='sns'||P.cls==='th')&&cb===2)?'cast':'attack';{const raw=Math.min(1,1-P.swing/(P.swingDur||0.28));const e=raw<0.5?2*raw*raw:1-Math.pow(-2*raw+2,2)/2;const fin3=cb===2;prog=fin3?(raw<0.45?raw/0.45*0.35:0.35+Math.min(1,(raw-0.45)/0.3)*0.65):e;if(cb===1&&P.cls!=='bow')prog=1-prog;}
