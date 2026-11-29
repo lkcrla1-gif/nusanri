@@ -762,9 +762,11 @@ function unequip(k){if(k==='w'||k==='a'||!P.eq[k])return;if(P.bag.length>=BAG_MA
 function dropTier(z,boss){let t=[0,0,1,1,2,2,2][Math.min(z,6)];if(z%2===1&&z<5&&(boss||Math.random()<0.12))t++;return clamp(t,0,2);}
 function randSlot(){const w=[['w',2],['a',2],['g',1.5],['b',1.5],['h',1.5]];let x=Math.random()*8.5;for(const [k,v] of w){if((x-=v)<0)return k;}return 'w';}
 
-function loadSave(){try{const raw=(localStorage.getItem('nusanri_save4')||'null').replace(/김태진/g,'태진').replace(/최성필/g,'성필').replace(/김대식/g,'대식').replace(/박찬우/g,'찬우').replace(/김진수/g,'진수').replace(/손정현/g,'정현');const s=JSON.parse(raw);return s&&typeof s.stage==='number'?s:null;}catch(e){return null;}}
+function loadSave(){return loadSaveKey('nusanri_save4')||loadSaveKey('nusanri_save4_bak');}
+function loadSaveKey(KEY){try{const raw=(localStorage.getItem(KEY)||'null').replace(/김태진/g,'태진').replace(/최성필/g,'성필').replace(/김대식/g,'대식').replace(/박찬우/g,'찬우').replace(/김진수/g,'진수').replace(/손정현/g,'정현');const s=JSON.parse(raw);return s&&typeof s.stage==='number'?s:null;}catch(e){return null;}}
 let started=false;
-function writeSave(){if(!started||!P||!G||G.over)return;try{localStorage.setItem('nusanri_save4',JSON.stringify({v:2,stage:G.stage,lv:P.lv,exp:P.exp,eq:P.eq,bag:P.bag,leg:P.leg,pots:P.pots,hpP:P.pots.hp,mpP:P.pots.mp,time:G.time,tk:G.totalKills,dex:G.dex,ghostNext:G.ghostNext,cls:P.cls,name:P.name,pity:G.pity,frev:G.frev,slotsBy:P.slotsBy,kills:G.kills,cleared:G.cleared,st:P.st,skBy:P.skBy,slots:P.slots,sp:P.sp,stp:P.stp}));}catch(e){}}
+function writeSave(){if(!started||!P||!G||G.over)return;try{const old=localStorage.getItem('nusanri_save4');if(old&&old.length>50)localStorage.setItem('nusanri_save4_bak',old);localStorage.setItem('nusanri_save4',JSON.stringify({v:2,stage:G.stage,lv:P.lv,exp:P.exp,eq:P.eq,bag:P.bag,leg:P.leg,pots:P.pots,hpP:P.pots.hp,mpP:P.pots.mp,time:G.time,tk:G.totalKills,dex:G.dex,ghostNext:G.ghostNext,cls:P.cls,name:P.name,pity:G.pity,frev:G.frev,slotsBy:P.slotsBy,kills:G.kills,cleared:G.cleared,st:P.st,skBy:P.skBy,slots:P.slots,sp:P.sp,stp:P.stp}));}catch(e){}}
+addEventListener('pagehide',()=>{try{writeSave();}catch(e){}});
 function clearSave(){try{localStorage.removeItem('nusanri_save4');}catch(e){}}
 
 function resetMap(){
@@ -2236,12 +2238,12 @@ function showCls(){const g=$('clsGrid');g.innerHTML='';for(const k of CLSK){cons
   $('menu').hidden=true;$('clsSel').hidden=false;}
 function askName(){$('menu').hidden=true;$('win').hidden=true;$('nameSel').hidden=false;const i=$('nameIn');i.value='';setTimeout(()=>i.focus(),50);}
 function confirmName(){const v=($('nameIn').value||'').trim().slice(0,8)||'용사';$('nameSel').hidden=true;clearSave();startGame(null,'sns');P.name=v;writeSave();}
-$('bNew').addEventListener('click',()=>{initAudio();askName();});
+$('bNew').addEventListener('click',()=>{initAudio();const s=loadSaveKey('nusanri_save4');if(s&&!confirm('저장된 기록(Lv.'+s.lv+', 구역 '+(s.stage+1)+')이 있습니다.\n새로 시작하면 이 기록이 지워집니다. 계속할까요?'))return;askName();});
 $('nameOk').addEventListener('click',confirmName);
 $('nameIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')confirmName();});
 $('nameBack').addEventListener('click',()=>{$('nameSel').hidden=true;$('menu').hidden=false;});
 $('clsBack').addEventListener('click',()=>{$('clsSel').hidden=true;$('menu').hidden=false;});
-$('bCont').addEventListener('click',()=>{initAudio();const s=loadSave();$('menu').hidden=true;startGame(s);});
+$('bCont').addEventListener('click',()=>{initAudio();const s=loadSave();$('menu').hidden=true;try{startGame(s);}catch(e){console.error(e);const b=loadSaveKey('nusanri_save4_bak');try{startGame(b);addLog('저장 기록 일부를 복구했습니다.');}catch(e2){alert('저장 기록을 불러오지 못했습니다. 백업은 보관해 두었습니다.');location.reload();}}});
 $('bRevive').addEventListener('click',()=>{revive();});
 $('bAgain').addEventListener('click',()=>{askName();});
 document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(document.hidden)writeSave();});
