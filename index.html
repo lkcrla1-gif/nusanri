@@ -683,11 +683,11 @@ function makeItem(k,t,r,bn,z){t=clamp(t|0,0,2);r=clamp(r||0,0,2);z=clamp(z==null
   return it;}
 function baseName(it){return it.k==='w'?CLS[it.c||P.cls].w[it.t]:IDB[it.k].n[it.t];}
 function itemName(it){return it?(it.en?'+'+it.en+' ':'')+(it.bn?it.bn+(it.set?' ':'의 ')+baseName(it):RAR[it.r].n+baseName(it)):'없음';}
-const EN_MAX=20,EN_P=[1,1,1,1,1,1,1,1,1,1,0.55,0.5,0.45,0.4,0.35,0.3,0.25,0.2,0.15,0.095];
+const EN_ATK=[0,1,1,2,2,3,4,4,5,5,6,7,9,10,11,13,14,15,17,18,20];const EN_MAX=20,EN_P=[1,1,1,1,1,1,1,1,1,1,0.55,0.5,0.45,0.4,0.35,0.3,0.25,0.2,0.15,0.095];
 function enhanceOnce(){const w=P.eq.w;if(!w||(P.pots.ws||0)<=0)return null;const L=w.en||0;if(L>=EN_MAX)return null;P.pots.ws--;
   if(Math.random()<EN_P[L]){w.en=L+1;sfx('level');return 'ok';}
   if(Math.random()<0.5&&L>0){w.en=L-1;sfx('hit');return 'down';}sfx('hit');return 'fail';}
-function itemStats(it){const o={};if(!it)return o;const d=IDB[it.k];for(const key in STATN){if(d[key]){const v=d[key][it.t];if(v)o[key]=Math.max(1,Math.round(v*RAR[it.r].m));}}if(it.o)for(const [key,v] of it.o)o[key]=(o[key]||0)+v;if(it.en)o.atk=(o.atk||0)+it.en;return o;}
+function itemStats(it){const o={};if(!it)return o;const d=IDB[it.k];for(const key in STATN){if(d[key]){const v=d[key][it.t];if(v)o[key]=Math.max(1,Math.round(v*RAR[it.r].m));}}if(it.o)for(const [key,v] of it.o)o[key]=(o[key]||0)+v;if(it.en)o.atk=(o.atk||0)+EN_ATK[it.en];return o;}
 function baseStats(k,t){const o={};const d=IDB[k];for(const key in STATN)if(d[key]&&d[key][t])o[key]=d[key][t];return o;}
 function itemScore(it){if(!it)return 0;const s=itemStats(it);return (s.atk||0)*3+(s.def||0)*4+(s.hp||0)*0.25+(s.mp||0)*0.1+(s.crit||0)*6+(s.spd||0)*4+(s.as||0)*5;}
 function isBetter(it){if(it.k==='w'&&it.c&&it.c!==P.cls&&it.r<2)return false;return itemScore(it)>itemScore(P.eq[it.k]);}
@@ -1210,7 +1210,7 @@ function renderPan(){
       <div style="font-size:1.25rem;font-weight:900;color:${w&&w.lk?'#ffb070':'#f2dca6'};margin:.2rem 0">${w?itemName(w):'없음'}</div>
       <div style="font-size:2.2rem;font-weight:900;color:${L>=15?'#ff7a4a':L>=10?'#ffd56a':'#fff'}">+${L} <span style="font-size:1rem;color:var(--dim)">/ ${EN_MAX}</span></div>
       <div style="height:8px;background:#1a1410;border-radius:4px;margin:.4rem 1rem"><div style="height:100%;width:${L/EN_MAX*100}%;background:linear-gradient(90deg,#d9b46a,#ff7a3a);border-radius:4px"></div></div>
-      <div style="font-size:.9rem;margin-top:.4rem">강화 공격력 <b style="color:#ffd56a">+${L}</b> (20강 = +20)</div>
+      <div style="font-size:.9rem;margin-top:.4rem">강화 공격력 <b style="color:#ffd56a">+${EN_ATK[L]}</b>${L<EN_MAX?` → 다음 +${EN_ATK[L+1]}`:''} <span style="color:var(--dim)">(10강 +6 · 16강 +14 · 20강 +20)</span></div>
       <div style="font-size:.9rem;margin-top:.3rem">${L>=EN_MAX?'<b style="color:#ff7a4a">최대 강화 달성!</b>':`다음 강화 성공 확률 <b style="color:${EN_P[L]<1?'#ff9a6a':'#8aff9a'}">${Math.round(EN_P[L]*100)}%</b>${EN_P[L]<1?' · 실패 시 50% 확률로 1단계 하락':''}`}</div>
       <div style="font-size:.95rem;margin-top:.5rem">보유 주문서 <b style="color:#ffe28a">${n}</b>장</div>
       <div style="font-size:.72rem;color:var(--dim);margin-top:.3rem">10강까지는 100% 성공 · 아이템은 절대 파괴되지 않음 · 강화 수치는 무기마다 따로 붙습니다</div></div>`);
