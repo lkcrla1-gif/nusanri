@@ -2298,12 +2298,12 @@ function showCls(){const g=$('clsGrid');g.innerHTML='';for(const k of CLSK){cons
   $('menu').hidden=true;$('clsSel').hidden=false;}
 function askName(){$('menu').hidden=true;$('win').hidden=true;$('nameSel').hidden=false;const i=$('nameIn');i.value='';setTimeout(()=>i.focus(),50);}
 function confirmName(){const v=($('nameIn').value||'').trim().slice(0,8)||'용사';$('nameSel').hidden=true;clearSave();startGame(null,'sns');P.name=v;writeSave();}
-$('bNew').addEventListener('click',()=>{initAudio();const s=loadSaveKey('nusanri_save4');if(s&&!confirm('저장된 기록(Lv.'+s.lv+', 구역 '+(s.stage+1)+')이 있습니다.\n새로 시작하면 이 기록이 지워집니다. 계속할까요?'))return;askName();});
+$('bNew').addEventListener('click',()=>{initAudio();const bn=$('bNew'),s=loadSaveKey('nusanri_save4');if(s&&!bn._arm){bn._arm=1;bn._txt=bn._txt||bn.textContent;bn.textContent='기록(Lv.'+s.lv+') 지우고 새로 시작 · 한 번 더 누르세요';bn.style.background='linear-gradient(#c0402a,#7a1810)';bn.style.color='#fff';clearTimeout(bn._tm);bn._tm=setTimeout(()=>{bn._arm=0;bn.textContent=bn._txt;bn.style.background='';bn.style.color='';},5000);return;}clearTimeout(bn._tm);bn._arm=0;if(bn._txt){bn.textContent=bn._txt;bn.style.background='';bn.style.color='';}askName();});
 $('nameOk').addEventListener('click',confirmName);
 $('nameIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')confirmName();});
 $('nameBack').addEventListener('click',()=>{$('nameSel').hidden=true;$('menu').hidden=false;});
 $('clsBack').addEventListener('click',()=>{$('clsSel').hidden=true;$('menu').hidden=false;});
-$('bCont').addEventListener('click',()=>{initAudio();const s=loadSave();$('menu').hidden=true;try{startGame(s);}catch(e){console.error(e);const b=loadSaveKey('nusanri_save4_bak');try{startGame(b);addLog('저장 기록 일부를 복구했습니다.');}catch(e2){alert('저장 기록을 불러오지 못했습니다. 백업은 보관해 두었습니다.');location.reload();}}});
+$('bCont').addEventListener('click',()=>{initAudio();const s=loadSave();$('menu').hidden=true;try{startGame(s);}catch(e){console.error(e);const b=loadSaveKey('nusanri_save4_bak');try{startGame(b);addLog('저장 기록 일부를 복구했습니다.');}catch(e2){console.error('save load failed');$('menu').hidden=false;}}});
 $('bRevive').addEventListener('click',()=>{revive();});
 $('bAgain').addEventListener('click',()=>{askName();});
 document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(document.hidden)writeSave();});
