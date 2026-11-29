@@ -1598,13 +1598,16 @@ function updateTeles(dt){
 }
 function updateItems(dt){
   for(const it of items){it.t+=dt;const d=Math.hypot(P.x-it.x,P.y-it.y);
-    if(it.item&&it.item.lk&&!P.dead&&it.t>0.9){const k=Math.min(1,dt*(3+it.t*2));it.x+=(P.x-it.x)*k;it.y+=(P.y-it.y)*k;if(it.t>2.6){it.x=P.x;it.y=P.y;}}
+    if(it.item&&(it.item.lk||it.item.r===2)&&!P.dead&&it.t>0.9){const k=Math.min(1,dt*(3+it.t*2));it.x+=(P.x-it.x)*k;it.y+=(P.y-it.y)*k;if(it.t>2.6){it.x=P.x;it.y=P.y;}}
     else if(it.kind==='ws'&&d<7&&!P.dead&&it.t>0.5){const k=Math.min(1,dt*5);it.x+=(P.x-it.x)*k;it.y+=(P.y-it.y)*k;}
     else if(d<2&&!P.dead){it.x+=(P.x-it.x)*Math.min(1,dt*6);it.y+=(P.y-it.y)*Math.min(1,dt*6);}
-    if(d<0.5&&!P.dead&&it.item&&P.bag.length>=BAG_MAX&&G.auto){P.bag=P.bag.filter(e=>isBetter(e)||(e.k==='w'&&e.r===2));}
+    if(d<0.5&&!P.dead&&it.item&&P.bag.length>=BAG_MAX&&G.auto){P.bag=P.bag.filter(e=>isBetter(e)||e.r===2);}
     if(((d<0.5&&it.t>0.8)||it.t>2.6)&&!P.dead&&it.item&&it.item.lk){it.taken=true;const e=it.item;if(!P.leg[e.lk]){P.leg[e.lk]=e;sfx('level');showAnnounce(itemName(e),'전설 무기 보관함에 등록 ('+Object.keys(P.leg).length+'/30)');addLog('전설 획득: '+itemName(e));
       if(G.auto&&e.c===P.cls&&itemScore(e)>itemScore(P.eq.w))equip(e);}continue;}
-    if(d<0.5&&!P.dead&&it.item&&P.bag.length>=BAG_MAX){if(!it.warned){it.warned=1;addLog('가방이 가득 찼습니다. 가방(I)에서 버려 주세요.');}continue;}
+    const isLeg=it.item&&it.item.r===2;if(isLeg&&it.t>2.6&&!P.dead){it.x=P.x;it.y=P.y;}
+    if(isLeg&&(d<0.5||it.t>2.6)&&!P.dead&&P.bag.length>=BAG_MAX){let wi=-1,ws=1e9;P.bag.forEach((e,i)=>{if(e.r<2){const sc=itemScore(e);if(sc<ws){ws=sc;wi=i;}}});if(wi>=0){addLog('가방이 가득 차서 '+itemName(P.bag[wi])+'을(를) 버리고 전설을 주웠습니다.');P.bag.splice(wi,1);}}
+    if(isLeg&&it.t>2.6&&!P.dead&&!it.taken){it.taken=true;const e=it.item;P.bag.push(e);sfx('pick');addLog('전설 획득: '+itemName(e));const better=isBetterSame(e);if(better&&G.auto)equip(e);continue;}
+    if(d<0.5&&!P.dead&&it.item&&P.bag.length>=BAG_MAX&&!isLeg){if(!it.warned){it.warned=1;addLog('가방이 가득 찼습니다. 가방(I)에서 버려 주세요.');}continue;}
     if(d<0.5&&!P.dead){it.taken=true;sfx('pick');const [sx,sy]=iso(P.x,P.y);
       if(!it.item&&it.kind==='hp'){P.pots.hp=Math.min(99,P.pots.hp+1);ftext(sx,sy-64,'빨간 물약','#ff9a9a',12);}
       else if(!it.item&&it.kind==='mp'){P.pots.mp=Math.min(99,P.pots.mp+1);ftext(sx,sy-64,'파란 물약','#9ac0ff',12);}
