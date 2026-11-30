@@ -4,7 +4,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}</style>
-<title>누산리패밀리</title>
+<title>마왕패밀리</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&family=Noto+Sans+KR:wght@400;700;900&display=swap">
@@ -120,8 +120,8 @@ button.b:disabled{opacity:.6;cursor:wait}
 <div id="menu" class="ov">
   <div class="box">
     <div class="sub">20 스테이지 · 약 2시간</div>
-    <h1>누산리패밀리</h1>
-    <p class="lead">구역마다 수문장이 길을 막고, 3·6·9·12·15·18스테이지에서는 누산리 패밀리가 한 명씩 기다린다. 20스테이지 콜로세움에서는 여섯 명 전원이 한꺼번에 덤빈다.</p>
+    <h1>마왕패밀리</h1>
+    <p class="lead">구역마다 수문장이 길을 막고, 3·6·9·12·15·18스테이지에서는 마왕 패밀리가 한 명씩 기다린다. 20스테이지 콜로세움에서는 여섯 명 전원이 한꺼번에 덤빈다.</p>
     <div class="btns">
       <button class="b" id="bNew">새로 시작</button>
       <button class="b alt" id="bCont" hidden>이어하기</button>
@@ -175,7 +175,7 @@ button.b:disabled{opacity:.6;cursor:wait}
 <div id="nameSel" class="ov" hidden>
   <div class="box">
     <h2>캐릭터 이름</h2>
-    <p class="lead">누산리 패밀리에 도전할 영웅의 이름을 정하세요. 이름은 캐릭터 머리 위에 표시됩니다.</p>
+    <p class="lead">마왕 패밀리에 도전할 영웅의 이름을 정하세요. 이름은 캐릭터 머리 위에 표시됩니다.</p>
     <input id="nameIn" maxlength="8" autocomplete="off" placeholder="이름 (최대 8자)" style="font-family:var(--f-body);font-size:1.2rem;font-weight:700;padding:.8rem 1rem;width:min(16rem,100%);box-sizing:border-box;border-radius:6px;border:2px solid var(--gold);background:#120c08;color:#f2dca6;text-align:center">
     <div class="btns"><button class="b" id="nameOk">이 이름으로 시작</button><button class="b alt" id="nameBack">뒤로</button></div>
   </div>
@@ -192,7 +192,7 @@ button.b:disabled{opacity:.6;cursor:wait}
 <div id="win" class="ov" hidden>
   <div class="box">
     <div class="sub">ALL CLEAR</div>
-    <h2>누산리 패밀리 제압!</h2>
+    <h2>마왕 패밀리 제압!</h2>
     <div class="stats" id="winStats"></div>
     <div class="btns"><button class="b" id="bAgain">처음부터 다시</button></div>
   </div>
@@ -293,7 +293,7 @@ const zoneTh=new Int8Array(N).fill(-1);for(let k=0;k<N;k++)zoneTh[k]=zoneOf[k]<0
 
 // ================= 데이터 =================
 const ZBASE=[{fl:[104,86,64],tint:'rgba(255,214,160,0.10)'},{fl:[76,76,82],tint:'rgba(255,180,110,0.08)'},{fl:[108,62,46],tint:'rgba(255,120,60,0.12)'},{fl:[150,170,190],tint:'rgba(170,220,255,0.12)'},{fl:[64,58,76],tint:'rgba(190,120,255,0.10)'},{fl:[96,46,36],tint:'rgba(255,90,40,0.14)'},{fl:[150,128,96],tint:'rgba(255,200,120,0.10)'}];
-const ZNAMES=['푸른 초원','고블린 언덕','버려진 폐광','해골 사막','모래 무덤','백골 성채','붉은 협곡','잿불 고원','용암 대장간','얼어붙은 굴','서리 빙원','빙결 요새','저주받은 성역','망자의 회랑','심연 제단','용의 둥지','화염 산맥','용왕의 옥좌','심연의 문','누산리 콜로세움'];
+const ZNAMES=['푸른 초원','고블린 언덕','버려진 폐광','해골 사막','모래 무덤','백골 성채','붉은 협곡','잿불 고원','용암 대장간','얼어붙은 굴','서리 빙원','빙결 요새','저주받은 성역','망자의 회랑','심연 제단','용의 둥지','화염 산맥','용왕의 옥좌','심연의 문','마왕 콜로세움'];
 const ZONES=ZNAMES.map((name,z)=>{const t=THM(z),b=ZBASE[t],sub=z>=NZ?0:z===18?2:z%3,f=[1,0.9,0.8][sub];return {name,_t:t===1?1:undefined,quota:z>=NZ?0:Math.round(120+z*7.5),target:z>=NZ?0:Math.min(34,24+Math.round(z*0.55)),pal:{fl:b.fl.map(c=>Math.round(c*f))},tint:b.tint};});
 const NSTAGE=NZ,FINAL=NZ;
 const STAGE_ROOM=Array.from({length:NZ},(_,z)=>z*RPZ).concat([NZ*RPZ-1]);
@@ -330,12 +330,12 @@ ZONE_MOBS[FINAL]=[];
 MT.spiderling={n:'새끼 개미귀신',spr:'antlion_small',sc:0.7,z:0,hp:20,atk:5,def:0,exp:3,spd:2.6,rng:0.9,cd:0.9,sz:0.55,draw:'hum'};
 MT.skel=MT.m1a;MT.archer=MT.m1b;MT.hound=MT.m4c;MT.dknight=MT.m4a;
 const BOSSES=[
- {k:'b0',n:'베히모스',title:'태진 · 폐광의 광전사',spr:'hb0',sc:1.0,ai:'spider',hp:720,atk:10,def:1,exp:300,rng:1.6,spd:1.8,cd:1.3,glow:'red'},
- {k:'b1',n:'데스나이트',title:'성필 · 백골 기사단장',spr:'hb1',sc:1.0,ai:'bone',hp:3200,atk:18,def:3,exp:800,rng:1.5,spd:1.7,cd:1.4,glow:'red'},
- {k:'b2',n:'데몬',title:'대식 · 불꽃 도끼 군주',spr:'hb2',sc:1.05,ai:'lava',hp:4200,atk:26,def:5,exp:1500,rng:1.8,spd:1.4,cd:1.8,glow:'fire'},
- {k:'b3',n:'리치',title:'찬우 · 서리 수호기사',spr:'hb3',sc:1.05,ai:'ice',hp:5800,atk:34,def:8,exp:2500,rng:1.8,spd:1.5,cd:1.7,glow:'blue'},
- {k:'b4',n:'바포메트',title:'진수 · 심연의 대마법사',spr:'hb4',sc:1.0,ai:'abyss',hp:7600,atk:42,def:11,exp:3800,rng:1.8,spd:1.9,cd:1.5,glow:'purple'},
- {k:'b5',n:'발록',title:'정현 · 화염 검성',spr:'hb5',sc:1.1,ai:'dragon',hp:10500,atk:52,def:14,exp:5000,rng:1.8,spd:1.9,cd:1.5,glow:'fire'},
+ {k:'b0',n:'베히모스',title:'폐광의 광전사',spr:'hb0',sc:1.0,ai:'spider',hp:720,atk:10,def:1,exp:300,rng:1.6,spd:1.8,cd:1.3,glow:'red'},
+ {k:'b1',n:'데스나이트',title:'백골 기사단장',spr:'hb1',sc:1.0,ai:'bone',hp:3200,atk:18,def:3,exp:800,rng:1.5,spd:1.7,cd:1.4,glow:'red'},
+ {k:'b2',n:'데몬',title:'불꽃 도끼 군주',spr:'hb2',sc:1.05,ai:'lava',hp:4200,atk:26,def:5,exp:1500,rng:1.8,spd:1.4,cd:1.8,glow:'fire'},
+ {k:'b3',n:'리치',title:'서리 수호기사',spr:'hb3',sc:1.05,ai:'ice',hp:5800,atk:34,def:8,exp:2500,rng:1.8,spd:1.5,cd:1.7,glow:'blue'},
+ {k:'b4',n:'바포메트',title:'심연의 대마법사',spr:'hb4',sc:1.0,ai:'abyss',hp:7600,atk:42,def:11,exp:3800,rng:1.8,spd:1.9,cd:1.5,glow:'purple'},
+ {k:'b5',n:'발록',title:'화염 검성',spr:'hb5',sc:1.1,ai:'dragon',hp:10500,atk:52,def:14,exp:5000,rng:1.8,spd:1.9,cd:1.5,glow:'fire'},
 ];
 const FAMZ=[2,5,8,11,14,17],STB=[],BZ=[];FAMZ.forEach((z,i)=>{STB[z]=i;BZ[i]=z;const b=BOSSES[i],o=ZBO[i],n=ZB[z];b.hp=Math.round(b.hp*n.hp/o.hp);b.atk=Math.round(b.atk*n.atk/o.atk);b.def=b.def+(n.def-o.def);b.exp=Math.round(b.exp*n.exp/o.exp);});
 const GUARD=[[0,'오우거','푸른 초원의 수문장','gobelite','#ffe0a0','spider'],[1,'샌드웜','고블린 언덕의 수문장','lavalion','#d8c070','spider'],[3,'머미 로드','해골 사막의 수문장','zombie','#e0d0a0','bone'],[4,'스켈레톤 킹','모래 무덤의 수문장','archer','#fff0d0','bone'],
@@ -345,7 +345,7 @@ GUARD.forEach(([z,n,title,spr,tint,ai])=>{const b=ZB[z];STB[z]=BOSSES.length;BZ[
 const TRIO=[];
 TRIO.forEach(T=>T.ids.forEach(i=>{const b=BOSSES[i];MT[b.k+'x']=Object.assign({},b,{boss:1,z:T.z,grp:T.grp,sz:2,draw:'hum',hp:T.hp,atk:T.atk,def:T.def,exp:T.exp,sc:b.sc*1.05,title:'각성 · '+b.title});}));
 let BOSSATK=[3.0,3.0,2.8,2.6,2.3,2.0];
-BOSSES.forEach((b,i)=>{MT[b.k]=Object.assign({},b,{boss:1,z:BZ[i],sz:2,draw:'hum',sc:b.sc*1.5,atk:Math.round(b.atk*(BOSSATK[i]||1))});if(i<6)MT[b.k+'f']=Object.assign({},b,{boss:1,final:1,z:9,sz:2,draw:'hum',hp:24000,atk:44,def:22,exp:0,z:FINAL,spd:b.spd*1.15,cd:b.cd*0.85,sc:b.sc*0.75,title:'누산리 패밀리 · '+b.title});});
+BOSSES.forEach((b,i)=>{MT[b.k]=Object.assign({},b,{boss:1,z:BZ[i],sz:2,draw:'hum',sc:b.sc*1.5,atk:Math.round(b.atk*(BOSSATK[i]||1))});if(i<6)MT[b.k+'f']=Object.assign({},b,{boss:1,final:1,z:9,sz:2,draw:'hum',hp:24000,atk:44,def:22,exp:0,z:FINAL,spd:b.spd*1.15,cd:b.cd*0.85,sc:b.sc*0.75,title:'마왕 패밀리 · '+b.title});});
 const WEAP=[{n:'낡은 목검',a:3,c:'#8a6a44'},{n:'녹슨 장검',a:8,c:'#a09484'},{n:'강철 대검',a:16,c:'#cfd6de'},{n:'흑철 참마도',a:28,c:'#6a7284'},{n:'용아검',a:44,c:'#f0c060',glow:'gold'},{n:'심연의 검',a:65,c:'#b880ff',glow:'purple'}];
 const ARM=[{n:'천 옷',d:1,c:'#6b5a45'},{n:'가죽 갑옷',d:4,c:'#7a5230'},{n:'사슬 갑옷',d:8,c:'#8d949c'},{n:'판금 갑옷',d:14,c:'#b8c0c8'},{n:'용린 갑옷',d:22,c:'#3f7a62'}];
 const SKDB=[
@@ -697,7 +697,7 @@ const STATN={atk:'공격력',def:'방어력',hp:'체력',mp:'마나',crit:'치�
 const LEGOPT={atkp:[10,40],critd:[20,80],crit:[5,20],as:[10,30],spd:[5,20],ls:[2,8],skp:[15,50],cdr:[10,30],proc:[10,25],hpp:[10,30]};
 const ARMSPR=[1,2,4];
 const COLS={red:{k:'red',hex:'#ff2020',g:'red',n:'빨강'},yellow:{k:'yellow',hex:'#ffd020',g:'gold',n:'노랑'},black:{k:'black',hex:'#2a1030',g:'purple',n:'검정'},green:{k:'green',hex:'#30ff60',g:'green',n:'초록'},purple:{k:'purple',hex:'#b040ff',g:'purple',n:'보라'},blue:{k:'blue',hex:'#3090ff',g:'blue',n:'파랑'}};
-// 보스별 전설 색: 태진 노랑, 성필 검정, 대식 초록, 찬우 보라, 진수 빨강, 정현 파랑
+// 보스별 전설 색: 베히모스 노랑, 데스나이트 검정, 데몬 초록, 리치 보라, 바포메트 빨강, 발록 파랑
 const BOSSCOL=['yellow','black','green','purple','red','blue'];
 const MIRD=[4,3,2,1,0,7,6,5];
 const HANDP={"stance":[[[9.8,-46.4,0.55],[17.9,-46.4,0.91],[24.4,-40.3,1.76],[8.6,-23.5,-0.62],[3.1,-26.8,2.94],[-15.9,-29.5,-3.01],[-23.6,-37.5,2.82],[-8.7,-46.6,-3.1]],[[9.3,-46.8,0.69],[17.9,-46.4,0.91],[24.9,-40.7,1.75],[9.1,-23.0,-0.67],[3.6,-26.9,2.92],[-16.7,-29.5,-3.04],[-23.6,-37.5,2.82],[-10.0,-46.7,-3.09]],[[9.1,-45.5,0.0],[16.1,-48.6,0.96],[25.3,-41.3,1.76],[10.2,-23.5,-0.68],[4.5,-27.1,2.86],[-15.4,-29.1,-3.07],[-23.6,-37.5,2.82],[-10.7,-46.0,-3.01]],[[7.2,-44.5,-2.6],[15.7,-46.7,1.01],[24.9,-42.0,1.81],[9.9,-22.9,-0.69],[5.3,-26.8,2.86],[-14.4,-28.3,-3.07],[-23.6,-37.5,2.82],[-11.1,-44.5,-2.96]]],"run":[[[-4.2,-45.0,-2.78],[11.2,-41.5,0.64],[15.0,-39.8,1.68],[12.0,-32.5,-0.87],[2.5,-30.0,-0.36],[0.5,-31.2,3.1],[-12.5,-35.4,1.25],[-13.3,-41.4,-3.07]],[[-5.5,-44.7,-3.06],[11.2,-41.5,0.64],[15.0,-39.8,1.68],[4.5,-28.4,-0.48],[6.7,-29.1,3.12],[-6.5,-28.9,-2.65],[-12.5,-35.4,1.25],[-6.6,-43.7,2.8]],[[12.1,-43.1,-0.18],[13.6,-37.3,0.2],[15.0,-39.8,1.68],[-4.8,-27.1,0.02],[-5.6,-26.3,-2.73],[-13.8,-29.6,-2.21],[-12.5,-35.4,1.25],[-5.0,-42.3,2.62]],[[12.4,-43.0,-0.23],[12.1,-37.3,0.15],[15.0,-39.8,1.68],[-1.5,-27.3,-0.08],[-0.7,-26.1,-2.83],[-9.7,-27.7,-2.36],[-12.5,-35.4,1.25],[-5.2,-41.6,2.46]],[[-2.7,-40.6,2.99],[12.1,-37.5,0.0],[15.0,-39.8,1.68],[4.9,-29.2,-0.46],[-4.8,-29.2,0.02],[-7.9,-30.5,0.5],[-12.5,-35.4,1.25],[-5.7,-41.4,2.51]],[[-9.3,-41.1,-2.82],[-8.1,-50.1,-2.3],[11.1,-37.5,0.0],[13.8,-34.0,-0.99],[8.2,-29.1,-0.5],[1.5,-28.6,-0.17],[-9.7,-29.8,-2.5],[-14.6,-35.9,-3.11]],[[-16.4,-42.4,-2.35],[-9.0,-53.0,-2.16],[15.0,-39.8,1.68],[17.9,-39.7,-1.28],[15.9,-32.2,-0.96],[6.3,-31.0,-0.79],[-8.0,-35.0,1.96],[-18.8,-35.3,-2.16]],[[-10.7,-43.6,-2.58],[11.2,-41.5,0.64],[12.6,-40.0,0.0],[16.1,-35.7,-1.09],[9.6,-30.1,-0.68],[6.6,-33.4,2.66],[-12.1,-34.2,2.12],[-16.9,-37.8,-2.67]]],"attack":[[[4.8,-73.7,-3.08],[13.9,-69.5,-2.54],[13.9,-38.7,1.25],[5.2,-58.7,-0.35],[7.9,-57.9,-3.07],[-6.5,-57.6,-2.57],[-17.2,-62.3,-1.28],[-6.8,-73.8,2.76]],[[-26.1,-66.7,-0.63],[-3.5,-74.9,-0.41],[13.9,-38.7,1.25],[21.6,-65.3,0.48],[12.9,-58.1,0.57],[6.0,-43.7,-2.23],[-17.3,-45.5,-1.59],[-30.0,-55.6,-1.01]],[[-39.0,-41.0,-2.24],[-20.5,-53.6,-1.89],[13.9,-38.7,1.25],[34.0,-45.7,-1.02],[41.0,-33.9,-0.75],[24.0,-24.9,2.23],[-12.8,-21.5,1.17],[-37.6,-28.6,-2.37]],[[-26.9,-32.1,2.85],[-9.9,-39.4,-3.08],[13.9,-38.7,1.25],[27.9,-28.6,-0.22],[25.7,-17.2,0.19],[11.9,-7.5,0.64],[-17.2,-62.3,-1.28],[-29.4,-20.6,2.35]]],"shoot":[[[-2.0,-72.1,-1.25],[7.1,-64.2,-1.9],[23.1,-46.4,-1.21],[6.0,-56.9,-1.57],[9.5,-41.9,-1.75],[7.5,-37.8,-1.3],[3.6,-40.0,-0.96],[0.7,-45.2,2.3]],[[-2.0,-72.1,-1.25],[7.1,-64.2,-1.9],[23.1,-46.4,-1.21],[6.0,-56.9,-1.57],[-1.4,-55.3,-1.34],[-8.4,-57.2,-1.22],[-10.8,-60.5,-1.31],[-7.0,-68.5,-1.57]],[[-2.0,-72.1,-1.25],[28.3,-52.7,-1.56],[23.1,-46.4,-1.21],[4.4,-41.1,-1.03],[-15.3,-48.6,1.99],[-29.1,-49.8,-1.67],[-22.7,-60.2,-2.02],[-5.9,-71.0,-2.06]],[[-2.0,-72.1,-1.25],[19.1,-58.2,0.73],[26.4,-37.2,-1.56],[8.7,-30.7,-0.72],[-1.5,-35.2,2.87],[-20.3,-39.5,-3.05],[3.6,-40.0,-0.96],[0.7,-45.2,2.3]]],"cast":[[[-8.1,-70.1,-2.12],[16.0,-64.3,-2.09],[29.5,-50.1,-1.83],[23.4,-39.2,-1.46],[8.6,-45.5,1.98],[-13.5,-45.6,2.16],[-27.4,-54.3,1.93],[-24.6,-60.2,-1.83]],[[-7.9,-80.1,-0.85],[16.0,-64.3,-2.09],[23.2,-72.3,-2.41],[24.9,-59.5,-2.32],[8.1,-52.3,-1.92],[-13.5,-45.6,2.16],[-27.5,-60.6,-0.96],[-22.1,-74.9,-0.74]],[[5.9,-82.1,-0.88],[20.8,-76.6,-2.58],[16.0,-71.8,0.58],[15.1,-56.2,-2.3],[8.6,-45.5,1.98],[-23.8,-59.5,-1.15],[-27.8,-70.1,-0.75],[-13.3,-80.9,-0.52]],[[14.5,-77.9,-1.57],[19.2,-73.7,0.63],[13.5,-66.4,0.73],[6.1,-50.2,-2.06],[-15.8,-52.2,-1.51],[-28.7,-61.4,-1.0],[-24.7,-72.6,-0.71],[-4.7,-80.3,-0.63]]],"hit":[[[10.9,-38.1,0.19],[17.6,-34.7,0.88],[17.0,-22.6,-0.63],[3.7,-18.5,-0.01],[-8.2,-18.5,0.39],[-19.9,-24.2,1.13],[-17.8,-35.0,2.3],[-10.2,-38.0,2.85]],[[11.4,-36.5,0.0],[17.6,-34.7,0.88],[13.8,-22.9,0.27],[0.2,-19.8,0.5],[-9.9,-18.3,0.93],[-19.2,-23.7,1.54],[-14.6,-35.3,2.24],[-12.3,-32.3,2.78]]],"die":[[[10.9,-38.1,0.19],[17.6,-34.7,0.88],[17.0,-22.6,-0.63],[3.7,-18.5,-0.01],[-8.2,-18.5,0.39],[-19.9,-24.2,1.13],[-17.8,-35.0,2.3],[-10.2,-38.0,2.85]],[[11.4,-36.5,0.0],[17.6,-34.7,0.88],[13.8,-22.9,0.27],[0.2,-19.8,0.5],[-9.9,-18.3,0.93],[-19.2,-23.7,1.54],[-14.6,-35.3,2.24],[-12.3,-32.3,2.78]],[[10.9,-38.1,0.19],[17.6,-34.7,0.88],[15.6,-17.8,0.55],[3.2,-14.0,0.69],[-11.6,-15.5,0.95],[-19.0,-17.2,1.5],[-16.3,-29.0,2.07],[-8.6,-28.7,2.45]],[[10.9,-38.1,0.19],[17.6,-34.7,0.88],[16.2,-10.2,0.6],[3.4,-6.1,0.67],[-12.0,-7.8,1.03],[-20.3,-9.2,1.52],[-16.8,-22.1,2.08],[-8.5,-22.2,2.45]],[[10.9,-38.1,0.19],[19.9,-3.2,0.66],[9.9,3.5,0.83],[-3.9,9.3,1.25],[-18.4,-0.1,1.93],[-19.9,-24.2,1.13],[-17.8,-35.0,2.3],[-10.2,-38.0,2.85]],[[20.6,-10.8,-0.35],[22.8,-1.6,0.07],[14.8,8.1,0.67],[-7.3,9.9,2.06],[-26.1,3.3,2.84],[-24.2,-7.3,-3.01],[-20.3,-20.6,0.66],[8.2,-23.4,1.89]]]};
@@ -782,7 +782,7 @@ function dropTier(z,boss){z=Math.min(6,Math.round(z*6/18));let t=[0,0,1,1,2,2,2]
 function randSlot(){const w=[['w',2],['a',2],['g',1.5],['b',1.5],['h',1.5]];let x=Math.random()*8.5;for(const [k,v] of w){if((x-=v)<0)return k;}return 'w';}
 
 function loadSave(){return loadSaveKey('nusanri_save4')||loadSaveKey('nusanri_save4_bak');}
-function loadSaveKey(KEY){try{const raw=(localStorage.getItem(KEY)||'null').replace(/김태진/g,'태진').replace(/최성필/g,'성필').replace(/김대식/g,'대식').replace(/박찬우/g,'찬우').replace(/김진수/g,'진수').replace(/손정현/g,'정현');const s=JSON.parse(raw);if(s&&typeof s.stage==='number'&&!s.s20){const o=s.stage|0,ns=Math.min(18,o*3);s.stage=ns;s.cleared=Array.from({length:NZ+1},(_,i)=>i<ns);s.kills=Array(NZ+1).fill(0);s.ghostNext=[];s.pity={};s.frev=0;if(s.dex&&s.dex.gh){const g={};for(const k in s.dex.gh)g[(+k)*3+2]=s.dex.gh[k];s.dex.gh=g;}s.s20=1;}return s&&typeof s.stage==='number'?s:null;}catch(e){return null;}}
+function loadSaveKey(KEY){try{const raw=(localStorage.getItem(KEY)||'null').replace(/김태진/g,'태진').replace(/최성필/g,'성필').replace(/김대식/g,'대식').replace(/박찬우/g,'찬우').replace(/김진수/g,'진수').replace(/손정현/g,'정현').replace(/"bn":"태진"/g,'"bn":"베히모스"').replace(/"bn":"성필"/g,'"bn":"데스나이트"').replace(/"bn":"대식"/g,'"bn":"데몬"').replace(/"bn":"찬우"/g,'"bn":"리치"').replace(/"bn":"진수"/g,'"bn":"바포메트"').replace(/"bn":"정현"/g,'"bn":"발록"');const s=JSON.parse(raw);if(s&&typeof s.stage==='number'&&!s.s20){const o=s.stage|0,ns=Math.min(18,o*3);s.stage=ns;s.cleared=Array.from({length:NZ+1},(_,i)=>i<ns);s.kills=Array(NZ+1).fill(0);s.ghostNext=[];s.pity={};s.frev=0;if(s.dex&&s.dex.gh){const g={};for(const k in s.dex.gh)g[(+k)*3+2]=s.dex.gh[k];s.dex.gh=g;}s.s20=1;}return s&&typeof s.stage==='number'?s:null;}catch(e){return null;}}
 let started=false;
 function writeSave(){if(!started||!P||!G||G.over)return;try{const old=localStorage.getItem('nusanri_save4');if(old&&old.length>50)localStorage.setItem('nusanri_save4_bak',old);localStorage.setItem('nusanri_save4',JSON.stringify({v:2,s20:1,en:P.en||0,stage:G.stage,lv:P.lv,exp:P.exp,eq:P.eq,bag:P.bag,leg:P.leg,pots:P.pots,hpP:P.pots.hp,mpP:P.pots.mp,time:G.time,tk:G.totalKills,dex:G.dex,ghostNext:G.ghostNext,cls:P.cls,name:P.name,pity:G.pity,frev:G.frev,slotsBy:P.slotsBy,kills:G.kills,cleared:G.cleared,st:P.st,skBy:P.skBy,slots:P.slots,sp:P.sp,stp:P.stp}));}catch(e){}}
 addEventListener('pagehide',()=>{try{writeSave();}catch(e){}});
@@ -817,7 +817,7 @@ function startGame(save,cls){
   fillStage(true);
   autoSkillAlloc();running=true;paused=false;started=true;
   showAnnounce(ZONES[st].name,st<FINAL?'스테이지 '+(st+1)+' / '+(FINAL+1):'스테이지 '+(FINAL+1)+' · 최종 결전');
-  addLog(save?'저장된 지점에서 이어갑니다.':'누산리 패밀리가 기다린다. 첫 번째 보스는 초원 끝에 있다.');
+  addLog(save?'저장된 지점에서 이어갑니다.':'마왕 패밀리가 기다린다. 첫 번째 보스는 초원 끝에 있다.');
   bfsFrom(P.x|0,P.y|0);updateExplore(true);
 }
 function openGate(g,silent){
@@ -932,7 +932,7 @@ function playerDie(){
   const loss=Math.floor(need(P.lv)*0.1);P.exp=Math.max(0,P.exp-loss);
   const dl=document.getElementById('deadLead'),rb=document.getElementById('bRevive');
   if(G.stage===FINAL){const left=3-(G.frev||0);if(left>0){dl.innerHTML='콜로세움 부활 기회 <b style="color:#ff6a5a">'+left+' / 3</b> 남음<br><small style="color:var(--dim)">부활해도 보스들의 남은 체력은 그대로 유지된다</small>';rb.textContent='부활 ('+left+'회 남음)';}
-    else{dl.innerHTML='<b style="color:#ff6a5a">부활 기회를 모두 썼다</b><br><small style="color:var(--dim)">누산리 패밀리가 전부 회복한다. 처음부터 다시 도전!</small>';rb.textContent='콜로세움 재도전';}}
+    else{dl.innerHTML='<b style="color:#ff6a5a">부활 기회를 모두 썼다</b><br><small style="color:var(--dim)">마왕 패밀리가 전부 회복한다. 처음부터 다시 도전!</small>';rb.textContent='콜로세움 재도전';}}
   else{dl.textContent='경험치 일부를 잃고 이 구역 입구에서 다시 일어선다.';rb.textContent='다시 일어서기';}
   setTimeout(()=>{document.getElementById('dead').hidden=false;},900);
 }
@@ -1085,11 +1085,11 @@ function progress(){
     if(T){T.ids.forEach((bi,j)=>{const a=j/3*6.283;spawnMonster(BOSSES[bi].k+'x',r[0]+0.5+Math.cos(a)*1.6,r[1]+0.5+Math.sin(a)*1.6,z,{});});const nm=T.ids.map(i=>BOSSES[i].n).join(' · ');showAnnounce(nm+(G.cleared[z]?' 재등장!':' 출현!'),'각성한 세 보스가 동시에 덤빈다');addLog(nm+'이(가) '+ZONES[z].name+' 끝에 나타났다.');}
     else{const b=spawnMonster(BOSSES[STB[z]].k,r[0]+0.5,r[1]+0.5,z,{});showAnnounce(b.s.n+(G.cleared[z]?' 재등장!':' 출현!'),b.s.title+' · '+ZONES[z].name+' 끝');addLog(b.s.n+'('+b.s.title+')이(가) '+ZONES[z].name+' 끝에 나타났다.');}
   }
-}const LAST_WORDS={'베히모스':'크윽… 폐광의 주인은… 나였는데… 다음 놈은 만만치 않을 거다…','데스나이트':'뼈가 부서져도… 군단은 다시 일어선다… 기억해 둬라…','데몬':'내 도끼가… 꺾이다니… 하지만 불꽃은 아직 꺼지지 않았다…','리치':'얼음보다 차가운 일격이었다… 인정하마…','바포메트':'심연이… 너를… 기억할 것이다… 끝은 아직 멀었다…','발록':'나의 검을 넘어선 자여… 진짜 시험은 이제부터다…','누산리':'누산리의 이름으로… 다음엔 결코 지지 않는다…','패밀리':'훌륭하다… 패밀리 전원이 콜로세움에서 기다리마…'};
+}const LAST_WORDS={'베히모스':'크윽… 폐광의 주인은… 나였는데… 다음 놈은 만만치 않을 거다…','데스나이트':'뼈가 부서져도… 군단은 다시 일어선다… 기억해 둬라…','데몬':'내 도끼가… 꺾이다니… 하지만 불꽃은 아직 꺼지지 않았다…','리치':'얼음보다 차가운 일격이었다… 인정하마…','바포메트':'심연이… 너를… 기억할 것이다… 끝은 아직 멀었다…','발록':'나의 검을 넘어선 자여… 진짜 시험은 이제부터다…','마왕':'마왕의 이름으로… 다음엔 결코 지지 않는다…','패밀리':'훌륭하다… 패밀리 전원이 콜로세움에서 기다리마…'};
 function bossCinematic(m,s,bi){const T=TRIO.find(q=>q.z===s);const who=T?T.name:m.s.n;const line=LAST_WORDS[who]||'…크윽';
   hitStop=0.9;shake=22;fx.push({type:'boom',x:m.x,y:m.y,t:0,life:0.8});burst(m.x,m.y,'#fff0c0',60,320,true);sfx('boss');sfx('thunder');G.flash=1;
   const finish=()=>{openGate(s);G.stage=Math.max(G.stage,s+1);addLog((T?T.name+' 3인방':m.s.n)+' 처치! 다음 구역으로 가는 봉인이 풀렸다.');
-    if(G.stage===FINAL&&s===NSTAGE-1){spawnFinals();showAnnounce('누산리 패밀리 총출동','결전장에서 여섯 명이 기다린다');}
+    if(G.stage===FINAL&&s===NSTAGE-1){spawnFinals();showAnnounce('마왕 패밀리 총출동','결전장에서 여섯 명이 기다린다');}
     else{announce=null;const sn=G.snap||{lv:P.lv,atk:atkV(),leg:0,ws:0,t:G.time};const lg=Object.keys(P.leg||{}).length;
       const sum='Lv '+sn.lv+'→'+P.lv+' · 공격 +'+Math.max(0,atkV()-sn.atk)+' · 전설 +'+Math.max(0,lg-sn.leg)+' · 주문서 +'+Math.max(0,(G.wsGot||0)-sn.ws)+' · '+Math.round((G.time-sn.t)/60)+'분';
       G.snap={lv:P.lv,atk:atkV(),leg:lg,ws:G.wsGot||0,t:G.time};G.banner={t:0,a:'STAGE '+(s+1)+' CLEAR!',b:sum};addLog('이번 스테이지: '+sum);sfx('level');}
@@ -1340,7 +1340,7 @@ function renderPan(){
     const lc=el('button','chip'+(dexSlot==='L'?' on':''),'보스 전설');lc.onclick=()=>{dexSlot='L';renderPan();};chips.appendChild(lc);body.appendChild(chips);
     const list=el('div','list');
     if(dexSlot==='L'){
-      body.appendChild(el('div','ds','<p style="color:var(--dim);font-size:.78rem;margin:.5rem 0 0">전설 무기는 누산리 패밀리 보스(3·6·9·12·15·18스테이지)만 떨어뜨립니다. 보스마다 이름 붙은 5종(무기 타입별) = 총 30개. 버릴 수 없고 가방의 전설 보관함에 따로 모입니다. 끼는 무기가 곧 클래스입니다. 기본 능력치 ×1.3 + 추가 옵션 4개. 희귀는 ×1.15 + 추가 옵션 2개.</p>'));
+      body.appendChild(el('div','ds','<p style="color:var(--dim);font-size:.78rem;margin:.5rem 0 0">전설 무기는 마왕 패밀리 보스(3·6·9·12·15·18스테이지)만 떨어뜨립니다. 보스마다 이름 붙은 5종(무기 타입별) = 총 30개. 버릴 수 없고 가방의 전설 보관함에 따로 모입니다. 끼는 무기가 곧 클래스입니다. 기본 능력치 ×1.3 + 추가 옵션 4개. 희귀는 ×1.15 + 추가 옵션 2개.</p>'));
       ;[...BOSSES.slice(0,6).map((b,i)=>Object.assign({},b,{i})),...TRIO.map(T=>({i:T.z,n:T.name,title:T.ids.map(x=>BOSSES[x].n).join(' · ')+' (3인)',spr:BOSSES[T.ids[0]].spr}))].forEach((b)=>{const i=b.i;const e=el('div','ent');e.appendChild(portrait(b.spr,null,true));
         e.appendChild(el('div','',`<div class="nm" style="color:${RAR[2].c}">${i<6?b.n+'의':b.n} 전설 무기 5종</div><div class="ds">${b.title} · 스테이지 ${(i<6?BZ[i]:i)+1} · ${dropTier(i<6?BZ[i]:i,true)+1}등급 · 보유 ${CLSK.filter(c=>P.leg[legKey(i,c)]).length}/5</div>`));
         e.appendChild(el('div','ds',''));list.appendChild(e);});
@@ -1365,7 +1365,7 @@ function renderPan(){
       for(const k of ZONE_MOBS[z]){const m=MT[k],n=G.dex.m[k]||0,kn=n>0;const e=el('div','ent'+(kn?'':' unk'));e.appendChild(portrait(m.spr,m.tint,kn));
         e.appendChild(el('div','',`<div class="nm">${kn?m.n:'???'}</div><div class="ds">${kn?`체력 ${m.hp} · 공격 ${m.atk} · 방어 ${m.def} · 경험치 ${m.exp} · ${m.ranged?'원거리':'근접'}`:'아직 처치하지 않았다'}</div>`));
         e.appendChild(el('div','ds','처치 '+n));list.appendChild(e);}
-      if(z===FINAL){const e=el('div','ent');e.appendChild(el('div','ds','콜로세움'));e.appendChild(el('div','ds','20스테이지 최종전 · 누산리 패밀리 6명이 한꺼번에 등장 · 각 체력 24000 · 합동기 사용'));e.appendChild(el('div',''));list.appendChild(e);}}
+      if(z===FINAL){const e=el('div','ent');e.appendChild(el('div','ds','콜로세움'));e.appendChild(el('div','ds','20스테이지 최종전 · 마왕 패밀리 6명이 한꺼번에 등장 · 각 체력 24000 · 합동기 사용'));e.appendChild(el('div',''));list.appendChild(e);}}
     body.appendChild(list);
   }
 }
@@ -1395,9 +1395,9 @@ function update(dt){
   {const fam=monsters.filter(o=>o.s.final&&o.active&&!o.dying);
    const allF=monsters.filter(o=>o.s.final&&!o.dying);G.famHp=fam.length?allF.reduce((a,o)=>a+o.hp,0)/(6*fam[0].maxhp):1;
    if(fam.length&&!P.dead&&G.famHp>0.6){G.comboT=null;G.comboWarn=0;G.comboCast=0;}
-   else if(fam.length&&!P.dead){if(G.comboT==null){G.comboT=30;showAnnounce('누산리 패밀리 분노!','체력이 40% 깎이자 콜라보레이션 콤보를 쓰기 시작한다');sfx('boss');shake=16;}G.comboT-=dt;
-    if(G.comboT<=10&&!G.comboWarn){G.comboWarn=1;showAnnounce('콜라보레이션 콤보 준비','10초 뒤 누산리 패밀리 합동 공격!');sfx('boss');}
-    if(G.comboT<=3&&!G.comboCast){G.comboCast=1;showAnnounce('누산리 패밀리 콜라보레이션!',fam.map(f=>f.s.n).join(' · '));sfx('boss');shake=20;
+   else if(fam.length&&!P.dead){if(G.comboT==null){G.comboT=30;showAnnounce('마왕 패밀리 분노!','체력이 40% 깎이자 콜라보레이션 콤보를 쓰기 시작한다');sfx('boss');shake=16;}G.comboT-=dt;
+    if(G.comboT<=10&&!G.comboWarn){G.comboWarn=1;showAnnounce('콜라보레이션 콤보 준비','10초 뒤 마왕 패밀리 합동 공격!');sfx('boss');}
+    if(G.comboT<=3&&!G.comboCast){G.comboCast=1;showAnnounce('마왕 패밀리 콜라보레이션!',fam.map(f=>f.s.n).join(' · '));sfx('boss');shake=20;
       const r=ROOMS[COLR];tele(r[0]+0.5,r[1]+0.5,13,3,0,'#ff1030');
       for(const f of fam){f.atkT=0;for(let k=0;k<20;k++){const a=k/20*6.283+f.seed;projs.push({x:f.x,y:f.y,vx:Math.cos(a)*3,vy:Math.sin(a)*3,own:'m',dmg:f.s.atk*0.5,kind:'orb',life:4,r:0.4});}}}
     if(G.comboT<=0){G.comboT=30;G.comboWarn=0;G.comboCast=0;shake=30;sfx('thunder');sfx('boom');
@@ -1405,7 +1405,7 @@ function update(dt){
       for(let k=0;k<12;k++){const a=Math.random()*6.28,rr=Math.random()*3;fx.push({type:'bolt',x:P.x+Math.cos(a)*rr,y:P.y+Math.sin(a)*rr,t:0,life:0.5,seed:Math.random()});}
       fx.push({type:'boom',x:P.x,y:P.y,t:0,life:0.6});burst(P.x,P.y,'#ff2040',60,300,true);
       const [sx,sy]=iso(P.x,P.y);ftext(sx,sy-90,'콜라보레이션 콤보 '+(maxHp()*9),'#ff3040',22);
-      P.inv=0;P.hp=0;playerDie();addLog('누산리 패밀리의 콜라보레이션 콤보는 막을 수 없었다…');}}}
+      P.inv=0;P.hp=0;playerDie();addLog('마왕 패밀리의 콜라보레이션 콤보는 막을 수 없었다…');}}}
   {const pz=zoneOf[idx(P.x|0,P.y|0)];const inCol=pz===FINAL;if(inCol&&!finalBgm){stopStageMusic();startFinalBgm();}else if(!inCol&&finalBgm)stopFinalBgm();if(!inCol&&pz>=0&&pz!==stageMusZ)startStageMusic(pz);}
   if(G.bossBar&&(G.bossBar.dying||Math.hypot(G.bossBar.x-P.x,G.bossBar.y-P.y)>16))G.bossBar=null;
 }
@@ -1505,7 +1505,7 @@ function updateMonster(m,dt){
   if(m.s.boss&&!m.s.final&&!m.s.mini&&!m.cutDone&&!P.dead&&Math.hypot(m.x-P.x,m.y-P.y)<8){m.cutDone=true;const bi=parseInt(String(m.s.k||'').slice(1));const cc=bi===1?'#a050ff':((COLS[BOSSCOL[bi]]||COLS.red).hex);
     G.cutin={t:0,bi,fam:bi<6,n:m.s.n||'',ti:m.s.title||'',col:cc};sfx('boss');sfx('thunder');tone(55,1.4,'sawtooth',0.12,-15);tone(41,1.6,'triangle',0.14,-8);shake=Math.max(shake,10);addLog('⚠ '+(m.s.n||'보스')+' 출현!');}
   if(G.cutin&&G.cutin.t<1.4&&m.s.boss&&!m.s.final){m.moving=false;return;}
-  if(!m.active){if(Math.hypot(m.x-P.x,m.y-P.y)<9&&!P.dead){for(const f of monsters)if(f.s.final){f.active=true;f.aggro=true;}sfx('boss');shake=14;showAnnounce('누산리 패밀리 총공격!','살아남을 수 있다면…');G.bossBar=m;}else return;}
+  if(!m.active){if(Math.hypot(m.x-P.x,m.y-P.y)<9&&!P.dead){for(const f of monsters)if(f.s.final){f.active=true;f.aggro=true;}sfx('boss');shake=14;showAnnounce('마왕 패밀리 총공격!','살아남을 수 있다면…');G.bossBar=m;}else return;}
   if(m.stunT>0){m.stunT-=dt;m.moving=false;m.atkT=0;return;}
   if(m.slowT>0)m.slowT-=dt;
   m.cd-=dt*(m.slowT>0?0.5:1);const prevAtk=m.atkT;if(m.atkT>0)m.atkT-=dt;
@@ -2155,7 +2155,7 @@ function drawHUD(t){
   const qz=pzz;
   if(qz<NSTAGE&&!G.bossSpawned[qz])q=(G.cleared[qz]?'보스 재소환 ':'몬스터 처치  ')+G.kills[qz]+' / '+bossReq(qz);
   else if(qz<NSTAGE){const T=TRIO.find(x=>x.z===qz);q='보스 처치: '+(T?T.ids.map(i=>BOSSES[i].n).join('·'):BOSSES[STB[qz]].n);}
-  else q='누산리 패밀리 제압 '+(6-monsters.filter(o=>o.s.final&&!o.dying).length)+' / 6';
+  else q='마왕 패밀리 제압 '+(6-monsters.filter(o=>o.s.final&&!o.dying).length)+' / 6';
   ctx.fillStyle='#eadfc8';ctx.font=`900 ${13*u}px 'Noto Sans KR',sans-serif`;ctx.fillText(q,px+10*u,py+75*u);
   if(qz<NSTAGE&&!G.bossSpawned[qz]){const bw=pw-20*u;ctx.fillStyle='#1a1410';ctx.fillRect(px+10*u,py+84*u,bw,4*u);ctx.fillStyle='#c0402a';ctx.fillRect(px+10*u,py+84*u,bw*Math.min(1,G.kills[qz]/bossReq(qz)),4*u);}
   ctx.fillStyle='#a39578';ctx.font=`400 ${10*u}px 'Noto Sans KR',sans-serif`;ctx.fillText('공격 '+atkV()+'  방어 '+defV(),px+10*u,py+99*u);
@@ -2177,7 +2177,7 @@ function drawHUD(t){
       if(isCur){glow(nx,cy,r*2.6,fin?'red':'gold',0.45+Math.sin(t*4)*0.2);}
       ctx.beginPath();ctx.arc(nx,cy,isCur?r*1.15:r,0,6.28);ctx.fillStyle=done?'#d9b46a':isCur?(fin?'#7a1010':'#5a3a14'):'#1a1410';ctx.fill();ctx.lineWidth=1.5*u;ctx.strokeStyle=done||isCur?'#f7e3b0':'#4a3c28';ctx.stroke();
       ctx.textAlign='center';ctx.font=`900 ${Math.max(8,r*1.05)}px 'Noto Sans KR',sans-serif`;ctx.fillStyle=done?'#1a0f06':isCur?'#fff':'#6a5a44';ctx.fillText(done?'✓':(fin?'☠':String(i+S0+1)),nx,cy+r*0.38);}
-    let tx;if(G.stage<NSTAGE){const T=TRIO.find(q=>q.z===G.stage);const bn=T?T.ids.map(i=>BOSSES[i].n).join('·'):BOSSES[STB[G.stage]].n;tx=`스테이지 ${G.stage+1} ${ZONES[G.stage].name} · 다음 보스 ${bn}${G.bossSpawned[G.stage]?' (출현!)':' · '+Math.round(prog*100)+'%'}`;}else tx='스테이지 '+(FINAL+1)+' · 누산리 콜로세움 · 패밀리 6명';
+    let tx;if(G.stage<NSTAGE){const T=TRIO.find(q=>q.z===G.stage);const bn=T?T.ids.map(i=>BOSSES[i].n).join('·'):BOSSES[STB[G.stage]].n;tx=`스테이지 ${G.stage+1} ${ZONES[G.stage].name} · 다음 보스 ${bn}${G.bossSpawned[G.stage]?' (출현!)':' · '+Math.round(prog*100)+'%'}`;}else tx='스테이지 '+(FINAL+1)+' · 마왕 콜로세움 · 패밀리 6명';
     ctx.textAlign='left';ctx.font=`700 ${10.5*u}px 'Noto Sans KR',sans-serif`;ctx.fillStyle='#e8d8b0';ctx.fillText(tx,bx,cy+r+14*u,bw);}
   // 보스 바
   if(G.stage===FINAL&&G.comboT==null&&!P.dead&&monsters.some(o=>o.s.final&&o.active&&!o.dying)){ctx.save();ctx.textAlign='center';ctx.font=`800 ${12*u}px 'Noto Sans KR',sans-serif`;ctx.lineWidth=4*u;ctx.strokeStyle='rgba(0,0,0,0.8)';const left=3-(G.frev||0),lost=Math.max(0,Math.round((1-(G.famHp??1))*100));const s1='패밀리 체력 '+lost+'% 깎음 · 40%부터 콜라보 콤보';const s2='부활 '+'♥'.repeat(left)+'♡'.repeat(3-left)+'  '+left+'/3';ctx.strokeText(s1,W/2,H*0.30);ctx.fillStyle='#ffb08a';ctx.fillText(s1,W/2,H*0.30);ctx.strokeText(s2,W/2,H*0.30+18*u);ctx.fillStyle='#ff8a8a';ctx.fillText(s2,W/2,H*0.30+18*u);ctx.restore();}
@@ -2264,7 +2264,7 @@ function drawHUD(t){
     const by=H*0.4,bh=Math.max(70,Math.min(130,H*0.17));ctx.fillStyle='rgba(8,3,3,0.88)';ctx.fillRect(0,by-bh/2,W,bh);
     const off=(k*140)%32;ctx.fillStyle=c.col;for(let xx=-32+off;xx<W+32;xx+=32){ctx.fillRect(xx,by-bh/2,16,6);ctx.fillRect(W-xx-16,by+bh/2-6,16,6);}
     const slide=Math.max(0,0.35-k)/0.35;ctx.translate(W/2+slide*W*0.7,by);
-    ctx.font=`900 ${Math.max(11,11*u)}px 'Noto Sans KR',sans-serif`;ctx.fillStyle='#ffdf80';ctx.fillText(c.fam?'⚠  WARNING · 누산리 패밀리 출현  ⚠':'⚠  WARNING · 구역 수문장 출현  ⚠',0,-bh/2+20);
+    ctx.font=`900 ${Math.max(11,11*u)}px 'Noto Sans KR',sans-serif`;ctx.fillStyle='#ffdf80';ctx.fillText(c.fam?'⚠  WARNING · 마왕 패밀리 출현  ⚠':'⚠  WARNING · 구역 수문장 출현  ⚠',0,-bh/2+20);
     const fs=Math.min(54*u,W/6);ctx.font=`900 ${fs}px 'Nanum Myeongjo',serif`;ctx.shadowColor=c.col;ctx.shadowBlur=24;ctx.lineWidth=6;ctx.strokeStyle='rgba(0,0,0,0.9)';ctx.strokeText(c.n,0,fs*0.38+6);ctx.fillStyle='#fff6e0';ctx.fillText(c.n,0,fs*0.38+6);ctx.shadowBlur=0;
     ctx.font=`700 ${Math.max(12,13*u)}px 'Noto Sans KR',sans-serif`;ctx.lineWidth=3;ctx.strokeText(c.ti,0,bh/2+22);ctx.fillStyle=c.col==='#a050ff'?'#d0a0ff':c.col;ctx.fillText(c.ti,0,bh/2+22);
     ctx.restore();ctx.globalAlpha=1;}
