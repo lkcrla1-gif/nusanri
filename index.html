@@ -330,17 +330,17 @@ ZONE_MOBS[FINAL]=[];
 MT.spiderling={n:'새끼 개미귀신',spr:'antlion_small',sc:0.7,z:0,hp:20,atk:5,def:0,exp:3,spd:2.6,rng:0.9,cd:0.9,sz:0.55,draw:'hum'};
 MT.skel=MT.m1a;MT.archer=MT.m1b;MT.hound=MT.m4c;MT.dknight=MT.m4a;
 const BOSSES=[
- {k:'b0',n:'태진',title:'폐광의 광전사',spr:'hb0',sc:1.0,ai:'spider',hp:720,atk:10,def:1,exp:300,rng:1.6,spd:1.8,cd:1.3,glow:'red'},
- {k:'b1',n:'성필',title:'백골 기사단장',spr:'hb1',sc:1.0,ai:'bone',hp:3200,atk:18,def:3,exp:800,rng:1.5,spd:1.7,cd:1.4,glow:'red'},
- {k:'b2',n:'대식',title:'불꽃 도끼 군주',spr:'hb2',sc:1.05,ai:'lava',hp:4200,atk:26,def:5,exp:1500,rng:1.8,spd:1.4,cd:1.8,glow:'fire'},
- {k:'b3',n:'찬우',title:'서리 수호기사',spr:'hb3',sc:1.05,ai:'ice',hp:5800,atk:34,def:8,exp:2500,rng:1.8,spd:1.5,cd:1.7,glow:'blue'},
- {k:'b4',n:'진수',title:'심연의 대마법사',spr:'hb4',sc:1.0,ai:'abyss',hp:7600,atk:42,def:11,exp:3800,rng:1.8,spd:1.9,cd:1.5,glow:'purple'},
- {k:'b5',n:'정현',title:'화염 검성',spr:'hb5',sc:1.1,ai:'dragon',hp:10500,atk:52,def:14,exp:5000,rng:1.8,spd:1.9,cd:1.5,glow:'fire'},
+ {k:'b0',n:'베히모스',title:'태진 · 폐광의 광전사',spr:'hb0',sc:1.0,ai:'spider',hp:720,atk:10,def:1,exp:300,rng:1.6,spd:1.8,cd:1.3,glow:'red'},
+ {k:'b1',n:'데스나이트',title:'성필 · 백골 기사단장',spr:'hb1',sc:1.0,ai:'bone',hp:3200,atk:18,def:3,exp:800,rng:1.5,spd:1.7,cd:1.4,glow:'red'},
+ {k:'b2',n:'데몬',title:'대식 · 불꽃 도끼 군주',spr:'hb2',sc:1.05,ai:'lava',hp:4200,atk:26,def:5,exp:1500,rng:1.8,spd:1.4,cd:1.8,glow:'fire'},
+ {k:'b3',n:'리치',title:'찬우 · 서리 수호기사',spr:'hb3',sc:1.05,ai:'ice',hp:5800,atk:34,def:8,exp:2500,rng:1.8,spd:1.5,cd:1.7,glow:'blue'},
+ {k:'b4',n:'바포메트',title:'진수 · 심연의 대마법사',spr:'hb4',sc:1.0,ai:'abyss',hp:7600,atk:42,def:11,exp:3800,rng:1.8,spd:1.9,cd:1.5,glow:'purple'},
+ {k:'b5',n:'발록',title:'정현 · 화염 검성',spr:'hb5',sc:1.1,ai:'dragon',hp:10500,atk:52,def:14,exp:5000,rng:1.8,spd:1.9,cd:1.5,glow:'fire'},
 ];
 const FAMZ=[2,5,8,11,14,17],STB=[],BZ=[];FAMZ.forEach((z,i)=>{STB[z]=i;BZ[i]=z;const b=BOSSES[i],o=ZBO[i],n=ZB[z];b.hp=Math.round(b.hp*n.hp/o.hp);b.atk=Math.round(b.atk*n.atk/o.atk);b.def=b.def+(n.def-o.def);b.exp=Math.round(b.exp*n.exp/o.exp);});
-const GUARD=[[0,'고블린 대족장','푸른 초원의 수문장','gobelite','#ffe0a0','spider'],[1,'거대 개미귀신','고블린 언덕의 수문장','lavalion','#d8c070','spider'],[3,'모래 망자왕','해골 사막의 수문장','zombie','#e0d0a0','bone'],[4,'백골 궁사장','모래 무덤의 수문장','archer','#fff0d0','bone'],
- [6,'잿불 술사','붉은 협곡의 수문장','firemage','#ffb080','lava'],[7,'용암 거수왕','잿불 고원의 수문장','lavalion','#ff7040','lava'],[9,'서리 개미 여왕','얼어붙은 굴의 수문장','iceant2','#c0f0ff','ice'],[10,'빙결 대술사','서리 빙원의 수문장','frostmage','#d0e8ff','ice'],
- [12,'타락 기사단장','저주받은 성역의 수문장','dknight','#c8a0ff','abyss'],[13,'망자 군주','망자의 회랑 수문장','dzombie','#b090e0','abyss'],[15,'화염 기사왕','용의 둥지 수문장','flameknight','#ffc070','dragon'],[16,'용염 대술사','화염 산맥의 수문장','firemage','#ff9050','dragon'],[18,'심연의 문지기','심연의 문 수문장','dknight','#ff4060','abyss']];
+const GUARD=[[0,'오우거','푸른 초원의 수문장','gobelite','#ffe0a0','spider'],[1,'샌드웜','고블린 언덕의 수문장','lavalion','#d8c070','spider'],[3,'머미 로드','해골 사막의 수문장','zombie','#e0d0a0','bone'],[4,'스켈레톤 킹','모래 무덤의 수문장','archer','#fff0d0','bone'],
+ [6,'이프리트','붉은 협곡의 수문장','firemage','#ffb080','lava'],[7,'케르베로스','잿불 고원의 수문장','lavalion','#ff7040','lava'],[9,'퀸 앤트','얼어붙은 굴의 수문장','iceant2','#c0f0ff','ice'],[10,'아이스 위치','서리 빙원의 수문장','frostmage','#d0e8ff','ice'],
+ [12,'드라큘라','저주받은 성역의 수문장','dknight','#c8a0ff','abyss'],[13,'네크로맨서','망자의 회랑 수문장','dzombie','#b090e0','abyss'],[15,'수르트','용의 둥지 수문장','flameknight','#ffc070','dragon'],[16,'아스모데우스','화염 산맥의 수문장','firemage','#ff9050','dragon'],[18,'아바돈','심연의 문 수문장','dknight','#ff4060','abyss']];
 GUARD.forEach(([z,n,title,spr,tint,ai])=>{const b=ZB[z];STB[z]=BOSSES.length;BZ[BOSSES.length]=z;BOSSES.push({k:'g'+z,n,title,spr,tint,sc:0.85,ai,hp:Math.round(b.hp*17),atk:Math.round(b.atk*2.4),def:b.def+1,exp:b.exp*12,rng:1.6,spd:1.7,cd:1.5,glow:'red',guard:1});});
 const TRIO=[];
 TRIO.forEach(T=>T.ids.forEach(i=>{const b=BOSSES[i];MT[b.k+'x']=Object.assign({},b,{boss:1,z:T.z,grp:T.grp,sz:2,draw:'hum',hp:T.hp,atk:T.atk,def:T.def,exp:T.exp,sc:b.sc*1.05,title:'각성 · '+b.title});}));
@@ -1085,7 +1085,7 @@ function progress(){
     if(T){T.ids.forEach((bi,j)=>{const a=j/3*6.283;spawnMonster(BOSSES[bi].k+'x',r[0]+0.5+Math.cos(a)*1.6,r[1]+0.5+Math.sin(a)*1.6,z,{});});const nm=T.ids.map(i=>BOSSES[i].n).join(' · ');showAnnounce(nm+(G.cleared[z]?' 재등장!':' 출현!'),'각성한 세 보스가 동시에 덤빈다');addLog(nm+'이(가) '+ZONES[z].name+' 끝에 나타났다.');}
     else{const b=spawnMonster(BOSSES[STB[z]].k,r[0]+0.5,r[1]+0.5,z,{});showAnnounce(b.s.n+(G.cleared[z]?' 재등장!':' 출현!'),b.s.title+' · '+ZONES[z].name+' 끝');addLog(b.s.n+'('+b.s.title+')이(가) '+ZONES[z].name+' 끝에 나타났다.');}
   }
-}const LAST_WORDS={'태진':'크윽… 폐광의 주인은… 나였는데… 다음 놈은 만만치 않을 거다…','성필':'뼈가 부서져도… 군단은 다시 일어선다… 기억해 둬라…','대식':'내 도끼가… 꺾이다니… 하지만 불꽃은 아직 꺼지지 않았다…','찬우':'얼음보다 차가운 일격이었다… 인정하마…','진수':'심연이… 너를… 기억할 것이다… 끝은 아직 멀었다…','정현':'나의 검을 넘어선 자여… 진짜 시험은 이제부터다…','누산리':'누산리의 이름으로… 다음엔 결코 지지 않는다…','패밀리':'훌륭하다… 패밀리 전원이 콜로세움에서 기다리마…'};
+}const LAST_WORDS={'베히모스':'크윽… 폐광의 주인은… 나였는데… 다음 놈은 만만치 않을 거다…','데스나이트':'뼈가 부서져도… 군단은 다시 일어선다… 기억해 둬라…','데몬':'내 도끼가… 꺾이다니… 하지만 불꽃은 아직 꺼지지 않았다…','리치':'얼음보다 차가운 일격이었다… 인정하마…','바포메트':'심연이… 너를… 기억할 것이다… 끝은 아직 멀었다…','발록':'나의 검을 넘어선 자여… 진짜 시험은 이제부터다…','누산리':'누산리의 이름으로… 다음엔 결코 지지 않는다…','패밀리':'훌륭하다… 패밀리 전원이 콜로세움에서 기다리마…'};
 function bossCinematic(m,s,bi){const T=TRIO.find(q=>q.z===s);const who=T?T.name:m.s.n;const line=LAST_WORDS[who]||'…크윽';
   hitStop=0.9;shake=22;fx.push({type:'boom',x:m.x,y:m.y,t:0,life:0.8});burst(m.x,m.y,'#fff0c0',60,320,true);sfx('boss');sfx('thunder');G.flash=1;
   const finish=()=>{openGate(s);G.stage=Math.max(G.stage,s+1);addLog((T?T.name+' 3인방':m.s.n)+' 처치! 다음 구역으로 가는 봉인이 풀렸다.');
